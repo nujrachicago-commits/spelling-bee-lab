@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#14283a">
-  <meta name="description" content="Grade 2〜4の150語を、聞いてつづるSpelling Bee練習。答え合わせで日本語の意味も確認できます。">
-  <title>Spelling Bee Lab | 聞いてつづる英単語</title>
+  <meta name="description" content="2〜4年生のことば150語。聞いて、つづりを書いて、答え合わせ。日本語のいみもわかります。">
+  <title>Spelling Bee Lab | 聞いてつづろう</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='m24 2 19 11v22L24 46 5 35V13z' fill='%23ffd461'/%3E%3Cpath d='M17 16h8a5 5 0 0 1 0 10h-8m0-10v20h9a5 5 0 0 0 0-10h-9' stroke='%2314283a' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
   <style>
     :root{color-scheme:light;--ink:#14283a;--muted:#526676;--bg:#edf4f8;--paper:#fff;--line:#d2e0ea;--gold:#ffd461;--gold-hover:#ffca3d;--teal:#005955;--teal-pale:#e4f4ef;--red:#8c3425;--red-pale:#fff0e8;--radius:22px;font-family:system-ui,-apple-system,"Segoe UI",Meiryo,sans-serif;font-size:16px;line-height:1.55;color:var(--ink);background:var(--bg)}
@@ -34,11 +34,11 @@
   </svg>
   <header><div class="wrap nav">
     <div class="brand" lang="en"><span class="brand-mark"><svg aria-hidden="true"><use href="#icon-bee"></use></svg></span> Spelling Bee Lab</div>
-    <nav class="nav-actions" aria-label="ページ"><button class="tab" id="practice-tab" type="button" aria-pressed="true" aria-controls="practice-view">れんしゅう</button><button class="tab" id="bank-tab" type="button" aria-pressed="false" aria-controls="bank-view">単語リスト</button></nav>
+    <nav class="nav-actions" aria-label="ページ"><button class="tab" id="practice-tab" type="button" aria-pressed="true" aria-controls="practice-view">れんしゅう</button><button class="tab" id="bank-tab" type="button" aria-pressed="false" aria-controls="bank-view">ことばリスト</button></nav>
   </div></header>
   <main class="wrap">
     <section class="hero" aria-labelledby="site-title">
-      <div class="hero-copy"><p class="eyebrow" lang="en">LISTEN · SPELL · REPEAT</p><h1 id="site-title" lang="en">Spelling Bee</h1><p>聞いて、つづって、もう一回。<br>2〜4年生の単語を、家でれんしゅう。</p></div>
+      <div class="hero-copy"><p class="eyebrow" lang="en">LISTEN · SPELL · REPEAT</p><h1 id="site-title" lang="en">Spelling Bee</h1><p>聞いて、つづって、もう一回。<br>2〜4年生のことばを、家でれんしゅう。</p></div>
       <svg class="hero-art" viewBox="0 0 330 222" fill="none" aria-hidden="true">
         <g stroke="#79aeac" stroke-width="1.3" opacity=".36"><path d="m175 24 27-16 28 16v32l-28 16-27-16zM230 56l28-16 28 16v32l-28 16-28-16zM286 88l28-16 27 16v32l-27 16-28-16zM230 120l28-16 28 16v32l-28 16-28-16zM175 152l27-16 28 16v32l-28 16-27-16z"/></g>
         <path d="M4 185c39 10 55-35 93-27 28 6 20 40-8 38-19-2-15-23-4-31 9-7 26-9 42-10" stroke="#94bfb9" stroke-width="2" stroke-dasharray="3 8" stroke-linecap="round"/>
@@ -58,50 +58,50 @@
       </svg>
     </section>
     <div id="practice-view" class="practice-layout">
-      <section class="card game" aria-label="スペリングの問題">
-        <div class="game-meta"><span id="session-badge" class="badge">Grade 2</span><span id="position">1 / 10 問</span></div>
-        <progress id="progress" class="progress" aria-label="れんしゅうの進み具合" value="0" max="10"></progress>
+      <section class="card game" aria-label="つづりのもんだい">
+        <div class="game-meta"><span id="session-badge" class="badge">Grade 2</span><span id="position">1 / 10 もん</span></div>
+        <progress id="progress" class="progress" aria-label="答えた数" value="0" max="10"></progress>
         <div id="question-view" class="prompt">
-          <h2 id="question-title" tabindex="-1">単語を聞こう</h2>
-          <p class="description">聞こえた単語のつづりを、英語で入力しよう。</p>
+          <h2 id="question-title" tabindex="-1">ことばを聞こう</h2>
+          <p class="description">聞こえたことばを、アルファベットで書こう。</p>
           <div class="rows">
-            <button class="button primary listen" type="button" id="listen"><svg aria-hidden="true"><use href="#icon-sound"></use></svg><span id="listen-label">単語を聞く</span></button>
+            <button class="button primary listen" type="button" id="listen"><svg aria-hidden="true"><use href="#icon-sound"></use></svg><span id="listen-label">ことばを聞く</span></button>
           </div>
-          <p class="audio-status" id="audio-status" role="status">何度でも聞き直せます。</p>
+          <p class="audio-status" id="audio-status" role="status">何回でも聞けるよ。</p>
           <form id="answer-form" novalidate>
             <label for="answer" class="fieldlabel">つづり</label>
             <div class="answer-row"><input id="answer" class="answer" lang="en" type="text" enterkeyhint="done" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="64" placeholder="a, b, c …"><button class="button ink" id="check" type="submit">答え合わせ</button></div>
           </form>
           <div class="feedback" id="feedback" role="status" hidden></div>
-          <div class="bottom-actions"><button type="button" id="show-answer" class="button outline">わからない・答えを見る</button><button type="button" id="next" class="button ink" hidden>次の問題</button></div>
-          <details id="helper" class="helper"><summary>読み上げが使えないとき</summary><p>出題する人だけが下の単語を見て、声に出して読んでください。</p><strong id="helper-word" lang="en"></strong></details>
+          <div class="bottom-actions"><button type="button" id="show-answer" class="button outline">答えを見る</button><button type="button" id="next" class="button ink" hidden>つぎへ</button></div>
+          <details id="helper" class="helper"><summary>音が出ないとき</summary><p>もんだいを出す人だけが、下のことばを見て、声に出して読んでください。</p><strong id="helper-word" lang="en"></strong></details>
         </div>
         <div class="finished" id="finished-view" hidden>
           <p class="eyebrow" lang="en">ROUND COMPLETE</p><h2 id="finished-title" tabindex="-1">おつかれさま！</h2>
           <p class="description" id="result-message"></p>
-          <div class="score-grid"><div class="score"><strong id="score-total">0</strong>出題</div><div class="score"><strong id="score-correct">0</strong>正解</div><div class="score"><strong id="score-review">0</strong>もう一度</div></div>
-          <ul class="missed-list" id="round-words" aria-label="今回復習する単語"></ul>
-          <div class="rows"><button type="button" class="button primary" id="again">もう一度はじめる</button><button type="button" class="button outline" id="round-review">このラウンドを復習</button></div>
+          <div class="score-grid"><div class="score"><strong id="score-total">0</strong>もんだい</div><div class="score"><strong id="score-correct">0</strong>せいかい</div><div class="score"><strong id="score-review">0</strong>もう一回</div></div>
+          <ul class="missed-list" id="round-words" aria-label="もう一回れんしゅうすることば"></ul>
+          <div class="rows"><button type="button" class="button primary" id="again">もう一回はじめる</button><button type="button" class="button outline" id="round-review">今のまちがいをれんしゅう</button></div>
         </div>
       </section>
-      <aside class="side" aria-label="れんしゅう設定">
-        <section class="card panel"><h2>出題設定</h2><form class="settings" id="settings-form">
-          <div><label class="settinglabel" for="grade">単語の範囲</label><div class="select-shell"><select id="grade"><option value="2">Grade 2 ・ 2年生（50語）</option><option value="3">Grade 3 ・ 3年生（50語）</option><option value="4">Grade 4 ・ 4年生（50語）</option><option value="all">Grades 2〜4 ・ ミックス（150語）</option></select></div></div>
-          <div><label class="settinglabel" for="amount">問題数</label><div class="select-shell"><select id="amount"><option value="10">10問</option><option value="20">20問</option><option value="all">全問</option></select></div></div>
+      <aside class="side" aria-label="れんしゅうをえらぶ">
+        <section class="card panel"><h2>れんしゅうをえらぶ</h2><form class="settings" id="settings-form">
+          <div><label class="settinglabel" for="grade">学年</label><div class="select-shell"><select id="grade"><option value="2">Grade 2 ・ 2年生（50語）</option><option value="3">Grade 3 ・ 3年生（50語）</option><option value="4">Grade 4 ・ 4年生（50語）</option><option value="all">Grades 2〜4 ・ ミックス（150語）</option></select></div></div>
+          <div><label class="settinglabel" for="amount">もんだいの数</label><div class="select-shell"><select id="amount"><option value="10">10もん</option><option value="20">20もん</option><option value="all">ぜんぶ</option></select></div></div>
           <label class="speed"><input id="slow" type="checkbox">ゆっくり読み上げる</label>
-          <button type="submit" class="button outline full">この設定ではじめる</button>
+          <button type="submit" class="button outline full">はじめる</button>
         </form></section>
-        <section class="card panel review-panel"><h2>まちがい復習</h2><p id="review-count" aria-live="polite">復習する単語はまだありません。</p><button type="button" class="button full" id="all-review" disabled>まちがえた単語を練習</button><p class="note" id="storage-note">復習リストはこのブラウザーに保存。</p></section>
+        <section class="card panel review-panel"><h2>まちがえたことば</h2><p id="review-count" aria-live="polite">もう一回れんしゅうすることばは、まだないよ。</p><button type="button" class="button full" id="all-review" disabled>もう一回れんしゅう</button><p class="note" id="storage-note">このブラウザーにのこるよ。</p></section>
       </aside>
     </div>
     <section id="bank-view" class="card wordbank" aria-labelledby="bank-title" hidden>
-      <p class="eyebrow" lang="en">WORD BANK</p><h2 id="bank-title" tabindex="-1">単語リスト</h2><p class="description">英語と日本語の意味を確認できます。単語を押すと、英語で読み上げます。</p>
-      <div class="bank-controls"><div class="select-shell"><select id="bank-grade" aria-label="表示する学年"><option value="all">すべての学年</option><option value="2">Grade 2 ・ 2年生</option><option value="3">Grade 3 ・ 3年生</option><option value="4">Grade 4 ・ 4年生</option></select></div><input class="bank-search" type="search" id="bank-search" aria-label="単語を検索" placeholder="単語を検索" autocomplete="off" spellcheck="false"></div>
+      <p class="eyebrow" lang="en">WORD BANK</p><h2 id="bank-title" tabindex="-1">ことばリスト</h2><p class="description">日本語のいみもわかるよ。ことばをタップすると、音が聞けるよ。</p>
+      <div class="bank-controls"><div class="select-shell"><select id="bank-grade" aria-label="見る学年"><option value="all">ぜんぶの学年</option><option value="2">Grade 2 ・ 2年生</option><option value="3">Grade 3 ・ 3年生</option><option value="4">Grade 4 ・ 4年生</option></select></div><input class="bank-search" type="search" id="bank-search" aria-label="ことばをさがす" placeholder="ことばをさがす" autocomplete="off" spellcheck="false"></div>
       <p class="tiny" id="bank-count" role="status"></p><p class="audio-status" id="bank-audio" role="status"></p><div id="word-groups"></div>
     </section>
-    <noscript><p>この練習サイトを使うには、ブラウザーでJavaScriptを有効にしてください。</p></noscript>
+    <noscript><p>おうちの人へ：このページでれんしゅうするには、ブラウザーでJavaScriptをオンにしてください。</p></noscript>
   </main>
-  <footer><div class="wrap footer-row"><p>家庭練習用 ・ 本番のルールや出題順を再現するものではありません。</p><p lang="en">2026–2027 Study Words · Grades 2–4</p></div></footer>
+  <footer><div class="wrap footer-row"><p>家でのれんしゅう用。本ばんとは、ルールやことばが出るじゅんばんがちがいます。</p><p lang="en">2026–2027 Study Words · Grades 2–4</p></div></footer>
   <script>
   'use strict';
   // Teacher's three assigned 2026–2027 word sheets, in printed row order.
@@ -112,38 +112,38 @@
   };
   // Short learning glosses, not official contest definitions. Some words have more than one common meaning.
   const MEANINGS = {
-    chips: 'ポテトチップス／小さなかけら', beans: '豆', mouth: '口', spray: '霧のように吹きかける／しぶき', year: '年',
-    truth: '真実・本当のこと', paper: '紙', rabbit: 'うさぎ', feed: '食べ物をあげる', tallest: 'いちばん背が高い',
-    inside: '内側・中に', frozen: '凍った', speak: '話す', cliffs: '崖（がけ）', whale: 'クジラ',
-    market: '市場・店', flock: '鳥や羊の群れ', crunch: 'バリバリかむ／バリッという音', lizard: 'トカゲ', beware: '気をつける・用心する',
-    sparkle: 'きらきら光る', sweater: 'セーター', nurse: '看護師', wrong: '間違っている', hopped: 'ぴょんと跳んだ',
-    money: 'お金', cabin: '小屋／乗り物の客室', darkness: '暗やみ', always: 'いつも', sprout: '芽が出る／芽',
-    carve: '彫る／切り分ける', shadows: '影', morning: '朝', alive: '生きている', earth: '地球／土',
-    friend: '友だち', lovely: 'すてきな・かわいらしい', return: '戻る／返す', half: '半分', swift: 'すばやい',
-    grandfather: 'おじいさん・祖父', footprints: '足あと', fear: '恐れ／怖がる', thirsty: 'のどが渇いた', peer: '同じ年ごろや立場の人／じっと見る',
-    gentle: 'やさしい・おだやかな', riddle: 'なぞなぞ', voice: '声', peach: '桃', pancake: 'パンケーキ',
+    chips: 'ポテトチップス／小さなかけら', beans: 'まめ', mouth: '口', spray: 'きりのようにふきかける／しぶき', year: '年',
+    truth: '本当のこと', paper: '紙', rabbit: 'うさぎ', feed: '食べものをあげる', tallest: 'いちばんせが高い',
+    inside: '内がわ・中に', frozen: 'こおった', speak: '話す', cliffs: 'がけ', whale: 'クジラ',
+    market: 'いちば・店', flock: '鳥やひつじのむれ', crunch: 'バリバリかむ／バリッという音', lizard: 'トカゲ', beware: '気をつける・用心する',
+    sparkle: 'きらきら光る', sweater: 'セーター', nurse: 'かんごし（びょうきの人の手だすけをする人）', wrong: 'まちがっている', hopped: 'ぴょんととんだ',
+    money: 'お金', cabin: '小さな家／船などの小べや', darkness: 'くらやみ', always: 'いつも', sprout: 'めが出る／め',
+    carve: 'ほる／切り分ける', shadows: 'かげ', morning: '朝', alive: '生きている', earth: '地きゅう／土',
+    friend: '友だち', lovely: 'すてきな・かわいらしい', return: 'もどる／かえす', half: '半分', swift: 'すばやい',
+    grandfather: 'おじいさん', footprints: '足あと', fear: 'こわいと思う気もち／こわがる', thirsty: 'のどがかわいた', peer: '同じ年ごろや立場の人／じっと見る',
+    gentle: 'やさしい・おだやかな', riddle: 'なぞなぞ', voice: '声', peach: 'もも', pancake: 'パンケーキ',
 
-    illness: '病気', lead: '導く（リード）／鉛（レッド）', groan: 'うめく／うめき声', sloth: 'ナマケモノ／怠けること', knit: '編み物をする・編む',
-    cloak: 'マント／覆い隠す', parade: 'パレード・行進', whistle: '口笛を吹く／笛', total: '合計・全部の', indoors: '屋内で',
-    trouble: '困ったこと・問題', relax: 'くつろぐ', finish: '終える・仕上げる', holiday: '祝日・休暇', safety: '安全',
-    stout: 'がっしりした・丈夫な', spiders: 'クモ', entire: '全部の・まるごとの', library: '図書館', guide: '案内する／案内役',
-    hospital: '病院', mustard: 'マスタード・からし', company: '会社／一緒にいる人', ginger: 'ショウガ', narrow: '幅がせまい',
-    medium: '中くらいの／手段', pennies: '1セント硬貨（複数）', hiking: 'ハイキング・山歩き', foolish: 'おろかな・よく考えていない', afraid: '怖がっている・心配している',
-    remember: '覚えている／思い出す', result: '結果', charming: '魅力のある・すてきな', source: 'もと・出どころ', pearls: '真珠',
-    tangy: '酸味がきいた', beasts: 'けもの・動物', shivering: '（寒さなどで）震えている', barge: 'はしけ（荷物を運ぶ船）／ずかずか入る', grumpily: '不機嫌そうに',
+    illness: 'びょうき', lead: '先に立ってつれていく（リード）／なまり（金ぞくの名前。レッド）', groan: 'うめく／うめき声', sloth: 'ナマケモノ／なまけること', knit: '毛糸などであむ',
+    cloak: 'マント／おおいかくす', parade: 'パレード・れつになって歩くこと', whistle: '口ぶえをふく／ふえ', total: '合計・ぜんぶの', indoors: 'たてものの中で',
+    trouble: 'こまったこと', relax: 'くつろぐ', finish: 'おえる・さいごまでやる', holiday: '休みの日', safety: 'あぶなくないこと',
+    stout: 'がっしりした・じょうぶな', spiders: 'クモ', entire: 'ぜんぶの・まるごとの', library: 'としょかん', guide: '道を教える／道を教える人',
+    hospital: 'びょういん', mustard: 'マスタード・からし', company: '会社／いっしょにいる人', ginger: 'ショウガ', narrow: 'はばがせまい',
+    medium: '中くらいの／やり方', pennies: '1セント玉がいくつか', hiking: 'ハイキング・山歩き', foolish: 'おろかな・よく考えていない', afraid: 'こわがっている・心ぱいしている',
+    remember: 'おぼえている／思い出す', result: 'けっか・どうなったか', charming: '人の心をひきつける・すてきな', source: 'もと・出どころ', pearls: 'しんじゅ',
+    tangy: 'すっぱくて、はっきりしたあじの', beasts: 'けもの・どうぶつ', shivering: '（さむさなどで）ふるえている', barge: 'はしけ（にもつをはこぶ船）／ずかずか入る', grumpily: 'きげんがわるそうに',
     smoothly: 'なめらかに・すんなりと', cottage: '小さな家・コテージ', humble: 'いばらない・ひかえめな', seventy: '70（七十）', dangle: 'ぶら下がる／ぶら下げる',
-    distance: '距離・へだたり', breeze: 'そよ風', soared: '空高く舞い上がった／急に上がった', frazzled: 'くたくたで落ち着かない', bamboo: '竹',
+    distance: 'きょり・どれだけはなれているか', breeze: 'そよ風', soared: '空高くまい上がった／いっきに上がった', frazzled: 'くたくたでおちつかない', bamboo: '竹',
 
-    buttons: 'ボタン', cuddle: 'ぎゅっと抱きしめる', puffy: 'ふくらんだ・はれぼったい', tiptoed: 'つま先でそっと歩いた', clever: 'かしこい・頭の回転が速い',
-    basement: '地下室', burlap: '目の粗い麻布', wetlands: '湿地（水の多い土地）', invite: '招待する・誘う', butterflies: 'チョウ',
-    kelp: 'コンブなどの大きな海藻', property: '持ち物・財産／性質', carefully: '注意深く・ていねいに', sniffling: '鼻をすすっている', beneath: '〜の下に',
-    tractor: 'トラクター（農作業などに使う車）', permit: '許可する／許可証', awning: '窓や店先の日よけ', fickle: '気が変わりやすい', relief: 'ほっとすること・安心／苦しさがやわらぐこと',
-    lunar: '月の・月に関する', boycotting: '抗議して買ったり参加したりしないこと', molten: '熱で溶けた', elite: '選ばれた人たち／一流の', woven: '織られた・編まれた',
-    proclaim: '公に宣言する', thimble: '指ぬき（針から指を守る道具）', custody: '保護・監護／拘束', granola: 'オーツ麦などを焼いたシリアル', warrior: '戦士',
-    rigid: '硬くて曲がらない／厳格な', fierce: '激しい・どう猛な', laughter: '笑い・笑い声', salary: '給料', disappear: '消える・見えなくなる',
-    hurdler: 'ハードル走の選手', lounge: '休憩室／のんびりくつろぐ', jovial: '陽気な・楽しそうな', inferior: '質やランクが低い・劣る', December: '12月',
-    duration: '続いている時間・期間', dictionary: '辞書', business: '仕事・商売／会社', reinstate: '元の地位や状態に戻す', examine: 'よく調べる・検査する',
-    versus: '〜対〜・〜と比べて', lullaby: '子守歌', opposite: '反対の・向かい側の', tissues: 'ティッシュペーパー／（体の）組織', marlin: 'カジキ（くちばしの長い魚）',
+    buttons: 'ボタン', cuddle: 'ぎゅっとだきしめる', puffy: 'ふくらんだ・はれぼったい', tiptoed: 'つま先でそっと歩いた', clever: 'かしこい・すぐにいい考えがうかぶ',
+    basement: '地下室', burlap: '目のあらい、あさのぬの', wetlands: '水が多くてじめじめした土地', invite: '来てねとさそう', butterflies: 'チョウ',
+    kelp: 'コンブなど、海に生える大きなかいそう', property: '自分のものやお金／ものがもつとくちょう', carefully: 'よく気をつけて・ていねいに', sniffling: 'はなをすすっている', beneath: '〜の下に',
+    tractor: 'トラクター（田んぼやはたけでしごとをする車）', permit: 'してもいいとみとめる／してもいいと書いた紙', awning: 'まどや店先の日よけ', fickle: '気がかわりやすい', relief: 'ほっとすること／つらさがやわらぐこと',
+    lunar: '月の・月にかかわる', boycotting: 'はんたいの気もちをしめすために、買ったり出たりしないこと', molten: 'あつさでとけた', elite: 'えらばれた人たち／とくにすぐれた', woven: 'おられた・あまれた',
+    proclaim: 'みんなの前で、はっきり言う', thimble: 'ゆびぬき（はりからゆびをまもる道ぐ）', custody: 'あずかってめんどうを見ること／つかまえておくこと', granola: 'オーツ麦などをやいたシリアル', warrior: 'せんし（たたかう人）',
+    rigid: 'かたくてまがらない／きびしい', fierce: 'はげしい・あらあらしい', laughter: 'わらい・わらい声', salary: 'きゅうりょう（しごとでもらうお金）', disappear: 'きえる・見えなくなる',
+    hurdler: 'ハードル走のせん手', lounge: '休むへや／のんびりくつろぐ', jovial: 'よう気な・楽しそうな', inferior: 'ほかよりよくない・おとる', December: '12月',
+    duration: 'つづいている時間・長さ', dictionary: 'じしょ（ことばのいみがのっている本）', business: 'しごと・ものの売り買い／会社', reinstate: '元の立場やようすにもどす', examine: 'よくしらべる',
+    versus: '〜たい〜・〜とくらべて', lullaby: '子もり歌', opposite: 'はんたいの・むこうがわの', tissues: 'ティッシュペーパー／体の中の、同じはたらきをするさいぼうのまとまり', marlin: 'カジキ（口先が長い魚）',
   };
   const allWords = Object.entries(WORDS).flatMap(([grade, words]) => words.map(word => ({grade, word, meaning: MEANINGS[word], id: `${grade}:${word}`})));
   const byId = new Map(allWords.map(item => [item.id, item]));
@@ -180,13 +180,13 @@
     const fallback = () => {
       if (token !== speechTicket) return;
       status.textContent = status === $('audio-status')
-        ? '読み上げができません。「読み上げが使えないとき」から出題できます。'
-        : '読み上げができません。この端末の英語音声や音量を確認してください。';
+        ? '音が出ないよ。「音が出ないとき」を見てね。'
+        : '音が出ないよ。音の大きさや、読み上げのせっていを見てね。';
       status.classList.add('attention');
     };
     status.classList.remove('attention');
     if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) { fallback(); return; }
-    status.textContent = '音声を準備しています…';
+    status.textContent = 'もうすぐ音が出るよ…';
     try {
       const synth = window.speechSynthesis;
       const voices = synth.getVoices().filter(v => /^en(?:[-_]|$)/i.test(v.lang));
@@ -197,12 +197,15 @@
       if (voice) utterance.voice = voice;
       utterance.rate = $('slow').checked ? .68 : .88;
       utterance.onstart = () => { if (token === speechTicket) status.textContent = '読み上げ中…'; };
-      utterance.onend = () => { if (token === speechTicket) status.textContent = '何度でも聞き直せます。'; };
+      utterance.onend = () => { if (token === speechTicket) status.textContent = '何回でも聞けるよ。'; };
       utterance.onerror = fallback;
       retainedSpeech = utterance;
       synth.speak(utterance);
       window.setTimeout(() => {
-        if (token === speechTicket && status.textContent === '音声を準備しています…') { stopSpeech(); status.textContent = '音声が始まりませんでした。英語音声を確認するか、出題する人と練習してください。'; status.classList.add('attention'); }
+        if (token === speechTicket && status.textContent === 'もうすぐ音が出るよ…') {
+          fallback();
+          stopSpeech();
+        }
       }, 3500);
     } catch { fallback(); }
   }
@@ -211,9 +214,9 @@
       try { localStorage.setItem(storageKey, JSON.stringify([...missedIds])); storageOk = true; }
       catch { storageOk = false; }
     }
-    $('review-count').textContent = missedIds.size ? `復習する単語：${missedIds.size}語` : '復習する単語はまだありません。';
+    $('review-count').textContent = missedIds.size ? `もう一回れんしゅうすることば：${missedIds.size}語` : 'もう一回れんしゅうすることばは、まだないよ。';
     $('all-review').disabled = !missedIds.size;
-    $('storage-note').textContent = storageOk ? '復習リストはこのブラウザーに保存。' : '復習リストはこのページを開いている間だけ保持。';
+    $('storage-note').textContent = storageOk ? 'このブラウザーにのこるよ。' : 'このページを見ている間だけのこるよ。';
   }
   function configure() {
     const grade = $('grade').value;
@@ -234,7 +237,7 @@
     session.graded = false;
     $('question-view').hidden = false;
     $('finished-view').hidden = true;
-    $('position').textContent = `${session.index + 1} / ${session.items.length} 問`;
+    $('position').textContent = `${session.index + 1} / ${session.items.length} もん`;
     $('progress').value = session.results.length;
     $('answer').value = '';
     $('answer').readOnly = false;
@@ -244,8 +247,8 @@
     $('feedback').replaceChildren();
     $('show-answer').hidden = false;
     $('next').hidden = true;
-    $('listen-label').textContent = '単語を聞く';
-    $('audio-status').textContent = '何度でも聞き直せます。';
+    $('listen-label').textContent = 'ことばを聞く';
+    $('audio-status').textContent = '何回でも聞けるよ。';
     $('audio-status').classList.remove('attention');
     $('helper').open = false;
     $('helper-word').textContent = session.items[session.index].word;
@@ -256,7 +259,7 @@
     const typed = $('answer').value.trim();
     if (!skip && !/^[a-z]+$/.test(normalized(typed))) {
       $('feedback').className = 'feedback';
-      $('feedback').textContent = '英語の文字でつづりを入力してね。';
+      $('feedback').textContent = 'つづりをアルファベットで書いてね。';
       $('feedback').hidden = false;
       $('answer').setAttribute('aria-invalid', 'true');
       $('answer').focus();
@@ -274,13 +277,13 @@
     $('check').disabled = true;
     $('show-answer').hidden = true;
     $('next').hidden = false;
-    $('next').textContent = session.index + 1 === session.items.length ? '結果を見る' : '次の問題';
+    $('next').textContent = session.index + 1 === session.items.length ? 'できた数を見る' : 'つぎへ';
     const result = document.createElement('p');
-    result.textContent = correct ? '正解！' : (skip ? '正しいつづりは：' : 'おしい！ 正しいつづりは：');
+    result.textContent = correct ? 'せいかい！' : (skip ? '正しいつづりは：' : 'おしい！ 正しいつづりは：');
     const spelling = document.createElement('strong');
     spelling.lang = 'en'; spelling.textContent = item.word;
     const meaning = document.createElement('p');
-    meaning.className = 'meaning'; meaning.textContent = `日本語の意味：${item.meaning}`;
+    meaning.className = 'meaning'; meaning.textContent = `日本語のいみ：${item.meaning}`;
     $('feedback').replaceChildren(result, spelling, meaning);
     if (!correct && typed) {
       const response = document.createElement('p'); response.className = 'typed'; response.textContent = `あなたの答え：${typed}`;
@@ -296,11 +299,11 @@
     const misses = roundMisses();
     $('question-view').hidden = true;
     $('finished-view').hidden = false;
-    $('position').textContent = `${session.items.length} / ${session.items.length} 問 完了`;
+    $('position').textContent = `${session.items.length} / ${session.items.length} もん おわり`;
     $('score-total').textContent = session.items.length;
     $('score-correct').textContent = session.items.length - misses.length;
     $('score-review').textContent = misses.length;
-    $('result-message').textContent = misses.length ? 'もう一度れんしゅうする単語をまとめたよ。' : 'ぜんぶ正解！ よくできました。';
+    $('result-message').textContent = misses.length ? 'もう一回れんしゅうすることばをまとめたよ。' : 'ぜんぶせいかい！ よくできました。';
     $('round-words').replaceChildren(...misses.map(item => { const li = document.createElement('li'); li.append(wordLabel(item)); return li; }));
     $('round-words').hidden = misses.length === 0;
     $('round-review').hidden = misses.length === 0;
@@ -314,7 +317,7 @@
     $('bank-tab').setAttribute('aria-pressed', String(bank));
     if (bank) { renderBank(); $('bank-audio').textContent = ''; $('bank-title').focus(); }
     else {
-      $('audio-status').textContent = '何度でも聞き直せます。';
+      $('audio-status').textContent = '何回でも聞けるよ。';
       $('audio-status').classList.remove('attention');
       ($('question-view').hidden ? $('finished-title') : $('listen')).focus();
     }
@@ -348,18 +351,18 @@
       section.append(heading, grid); sections.push(section);
     }
     $('word-groups').replaceChildren(...sections);
-    $('bank-count').textContent = count ? `${count}語を表示` : '一致する単語がありません。';
+    $('bank-count').textContent = count ? `${count}語` : '見つからなかったよ。';
   }
   $('listen').addEventListener('click', () => {
-    $('listen-label').textContent = 'もう一度聞く';
+    $('listen-label').textContent = 'もう一回聞く';
     say(session.items[session.index].word, $('audio-status'));
   });
   $('answer-form').addEventListener('submit', event => { event.preventDefault(); gradeAnswer(); });
   $('show-answer').addEventListener('click', () => gradeAnswer(true));
   $('next').addEventListener('click', () => { if (!session.graded) return; if (++session.index === session.items.length) finished(); else drawQuestion(); });
   $('settings-form').addEventListener('submit', event => { event.preventDefault(); configure(); });
-  $('all-review').addEventListener('click', () => start(allWords.filter(item => missedIds.has(item.id)), 'まちがい復習'));
-  $('round-review').addEventListener('click', () => start(roundMisses(), 'このラウンドの復習'));
+  $('all-review').addEventListener('click', () => start(allWords.filter(item => missedIds.has(item.id)), 'まちがえたことば'));
+  $('round-review').addEventListener('click', () => start(roundMisses(), '今のまちがい'));
   $('again').addEventListener('click', () => start(session.pool, session.title, session.limit));
   $('practice-tab').addEventListener('click', () => showPage(false));
   $('bank-tab').addEventListener('click', () => showPage(true));
