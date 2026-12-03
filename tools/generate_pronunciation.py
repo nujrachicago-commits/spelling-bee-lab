@@ -12,6 +12,7 @@ from kokoro_onnx import Kokoro
 
 
 SITE = Path(__file__).resolve().parents[1]
+RECORDED_WORDS = {"barge", "carve"}
 # Compounds not listed in the Misaki lexicons.
 PRONUNCIATION = {
     "footprints": "f\u02c8\u028atp\u0279\u02cc\u026ants",
@@ -35,11 +36,13 @@ def main():
     parser.add_argument("--output", type=Path, default=SITE / "audio")
     parser.add_argument("--word", action="append", default=[])
     args = parser.parse_args()
-    words = site_words()
-    if args.word:
-        words = [w.lower() for w in args.word]
-        if any(not re.fullmatch(r"[a-z]+", word) for word in words):
-            parser.error("Word overrides must contain only ASCII letters.")
+    candidates = site_words()
+    words = [w.lower() for w in args.word] if args.word else candidates
+    if any(w not in candidates for w in words):
+        parser.error("Word overrides must be in the site's spelling lists.")
+    if args.word and RECORDED_WORDS.intersection(words):
+        parser.error("Recorded words are maintained separately; see README.md.")
+    words = [w for w in words if w not in RECORDED_WORDS]
 
     options = ort.SessionOptions()
     options.intra_op_num_threads = 2

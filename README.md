@@ -20,10 +20,10 @@ GitHub Pages serves the repository root.
 
 ## Pronunciation audio
 
-The clips were generated with the American English `af_heart` voice from
+Most clips were generated with the American English `af_heart` voice from
 [Kokoro v1.0](https://huggingface.co/hexgrad/Kokoro-82M), an Apache-2.0 model.
 The model is not included in the site or loaded on visitors' devices.
-To regenerate the clips, install `kokoro-onnx==0.6.1` in a virtual environment
+To regenerate the synthetic clips, install `kokoro-onnx==0.6.1` in a virtual environment
 and make `ffmpeg` available. Download `kokoro-v1.0.onnx` and
 `voices-v1.0.bin` from the
 [model-files-v1.0 release](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0)
@@ -31,3 +31,12 @@ into a separate directory. Put `us_gold.json` and `us_silver.json` from the
 [Misaki lexicons](https://github.com/hexgrad/misaki/tree/fba1236595f2d2bf21d414ba6e57d25256afada3/misaki/data)
 in the same directory, then run
 `python tools/generate_pronunciation.py <model_dir>`.
+
+`audio/carve.mp3` and `audio/barge.mp3` are human recordings, not generated.
+Both were converted to MP3 from the originals under
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+- `carve`: [En-us-carve.ogg](https://commons.wikimedia.org/wiki/File:En-us-carve.ogg)
+  by [BirdHopper](https://commons.wikimedia.org/wiki/User:BirdHopper).
+- `barge`: [barge (Lingua Libre)](https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Naomi_Persephone_Amethyst_(NaomiAmethyst)-barge.wav)
+  spoken and recorded by Naomi Persephone Amethyst (NaomiAmethyst).

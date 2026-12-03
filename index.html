@@ -196,7 +196,9 @@
       speakWithDevice(word, status, token, slow, fallback);
       return;
     }
-    const clip = new Audio(`audio/${word.toLowerCase()}.mp3?v=1`);
+    const name = word.toLowerCase();
+    const version = name === 'carve' || name === 'barge' ? 2 : 1;
+    const clip = new Audio(`audio/${name}.mp3?v=${version}`);
     activeClip = clip;
     const rate = slow ? .84 : 1;
     clip.defaultPlaybackRate = rate;
