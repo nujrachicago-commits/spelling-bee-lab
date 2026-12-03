@@ -59,8 +59,8 @@
     </section>
     <div id="practice-view" class="practice-layout">
       <section class="card game" aria-label="つづりのもんだい">
-        <div class="game-meta"><span id="session-badge" class="badge">Grade 2</span><span id="position">1 / 10 もん</span></div>
-        <progress id="progress" class="progress" aria-label="答えた数" value="0" max="10"></progress>
+        <div class="game-meta" id="game-meta"><span id="session-badge" class="badge"></span><span id="position"></span></div>
+        <progress id="progress" class="progress" aria-label="答えた数" value="0" max="150"></progress>
         <div id="question-view" class="prompt">
           <h2 id="question-title" tabindex="-1">ことばを聞こう</h2>
           <p class="description">聞こえたことばを、アルファベットで書こう。</p>
@@ -76,6 +76,7 @@
           <div class="bottom-actions"><button type="button" id="show-answer" class="button outline">答えを見る</button><button type="button" id="next" class="button ink" hidden>つぎへ</button></div>
           <details id="helper" class="helper"><summary>音が出ないとき</summary><p>もんだいを出す人だけが、下のことばを見て、声に出して読んでください。</p><strong id="helper-word" lang="en"></strong></details>
         </div>
+        <div class="prompt" id="empty-view" hidden><h2 id="empty-title" tabindex="-1">まだやっていないことばは、もうないよ。</h2></div>
         <div class="finished" id="finished-view" hidden>
           <p class="eyebrow" lang="en">ROUND COMPLETE</p><h2 id="finished-title" tabindex="-1">おつかれさま！</h2>
           <p class="description" id="result-message"></p>
@@ -87,10 +88,10 @@
       </section>
       <aside class="side" aria-label="れんしゅうをえらぶ">
         <section class="card panel"><h2>れんしゅうをえらぶ</h2><form class="settings" id="settings-form">
-          <div><label class="settinglabel" for="grade">学年</label><div class="select-shell"><select id="grade"><option value="2">Grade 2 ・ 2年生（50語）</option><option value="3">Grade 3 ・ 3年生（50語）</option><option value="4">Grade 4 ・ 4年生（50語）</option><option value="all">Grades 2〜4 ・ ミックス（150語）</option></select></div></div>
-          <div><label class="settinglabel" for="word-mode">出すことば</label><div class="select-shell"><select id="word-mode"><option value="all">ぜんぶのことば</option><option value="new">まだやっていないことば</option></select></div></div>
-          <div><label class="settinglabel" for="amount">もんだいの数</label><div class="select-shell"><select id="amount"><option value="10">10もん</option><option value="20">20もん</option><option value="all">ぜんぶ</option></select></div></div>
-          <label class="speed"><input id="slow" type="checkbox">ゆっくり読み上げる</label>
+          <div><label class="settinglabel" for="grade">学年</label><div class="select-shell"><select id="grade"><option value="2">Grade 2 ・ 2年生（50語）</option><option value="3">Grade 3 ・ 3年生（50語）</option><option value="4">Grade 4 ・ 4年生（50語）</option><option value="all" selected>Grades 2〜4 ・ ミックス（150語）</option></select></div></div>
+          <div><label class="settinglabel" for="word-mode">出すことば</label><div class="select-shell"><select id="word-mode"><option value="all">ぜんぶのことば</option><option value="new" selected>まだやっていないことば</option></select></div></div>
+          <div><label class="settinglabel" for="amount">もんだいの数</label><div class="select-shell"><select id="amount"><option value="10">10もん</option><option value="20">20もん</option><option value="all" selected>ぜんぶ</option></select></div></div>
+          <label class="speed"><input id="slow" type="checkbox" checked>ゆっくり読み上げる</label>
           <p class="tiny" id="new-count" role="status" hidden></p>
           <button type="submit" class="button outline full" id="start-practice">はじめる</button>
         </form></section>
@@ -257,16 +258,25 @@
     stat.textContent = !newOnly ? '' : count ? `あと${count}語あるよ。` : 'まだやっていないことばは、もうないよ。';
     $('start-practice').disabled = newOnly && count === 0;
   }
-  function configure() {
+  function configure(focus = true) {
     loadProgress();
     updateProgress();
     const grade = $('grade').value;
     const amount = $('amount').value;
     const pool = gradeWords(grade);
     const title = grade === 'all' ? 'Grades 2〜4・ミックス' : `Grade ${grade}`;
+    if ($('start-practice').disabled) {
+      stopSpeech();
+      session = null;
+      for (const id of ['game-meta', 'progress', 'question-view', 'finished-view']) $(id).hidden = true;
+      $('empty-view').hidden = false;
+      if (focus) $('empty-title').focus();
+      return;
+    }
     start(pool, title, {
       limit: amount === 'all' ? pool.length : Number(amount),
-      newOnly: $('word-mode').value === 'new'
+      newOnly: $('word-mode').value === 'new',
+      focus
     });
   }
   function start(pool, title, {limit = pool.length, newOnly = false, focus = true} = {}) {
@@ -274,6 +284,9 @@
     if (!candidates.length) return;
     stopSpeech();
     session = {pool, title, limit, newOnly, items: shuffle(candidates).slice(0, limit), index: 0, results: [], graded: false};
+    $('empty-view').hidden = true;
+    $('game-meta').hidden = false;
+    $('progress').hidden = false;
     $('session-badge').textContent = newOnly ? `${title} ・ はじめて` : title;
     $('progress').max = session.items.length;
     drawQuestion(focus);
@@ -371,7 +384,8 @@
     else {
       $('audio-status').textContent = '何回でも聞けるよ。';
       $('audio-status').classList.remove('attention');
-      ($('question-view').hidden ? $('finished-title') : $('listen')).focus();
+      const target = !session ? 'empty-title' : $('question-view').hidden ? 'finished-title' : 'listen';
+      $(target).focus();
     }
   }
   function wordLabel({word, meaning}) {
@@ -431,9 +445,7 @@
     loadProgress();
     updateProgress();
   });
-  loadProgress();
-  updateProgress();
-  start(gradeWords('2'), 'Grade 2', {limit: 10, focus: false});
+  configure(false);
   </script>
 </body>
 </html>
