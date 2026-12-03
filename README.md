@@ -11,6 +11,13 @@ marks a word as attempted; listening alone does not. Attempted and missed words
 are stored only in the visitor's browser using localStorage. Older review lists
 are preserved and count as attempted; previously correct answers were not stored.
 
+After attempting all 150 words in a pass, the visitor can start another pass.
+Completed passes retain their word IDs, completion date when known, and counts of
+incorrect answers per word. New passes reset attempted words and mistake counts,
+but keep the review list. Revealing an answer counts as an attempt, not an
+incorrect submission. Counts start with this version and are partial for a pass
+that already had progress before the update.
+
 This repository is separate from the NUJRA website. It does not use a custom domain.
 
 ## Updates

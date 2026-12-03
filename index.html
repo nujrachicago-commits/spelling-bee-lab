@@ -21,6 +21,7 @@
     .settings{display:grid;gap:12px}.select-shell{position:relative}.select-shell::after{content:"";pointer-events:none;position:absolute;right:15px;top:19px;width:7px;height:7px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg)}select{appearance:none;width:100%;border:1px solid #a2b7c5;border-radius:10px;background:#f9fcfe;color:var(--ink);padding:9px 34px 9px 11px;min-height:44px}.panel .button.full{width:100%}.settings .speed{display:flex;align-items:center;gap:8px;color:var(--muted);min-height:28px}.speed input{width:18px;height:18px;accent-color:#147268;margin:0}.tiny{font-size:.88rem;color:var(--muted);margin:0}.review-panel{background:#e2f2ed;border-color:#b9d8cd}.review-panel h2{color:var(--teal);margin-bottom:6px}.review-panel p{margin:0 0 12px;color:#234a45}.review-panel .button{background:#fff;border-color:#a8ccc0}.review-panel .button:hover{background:#f3faf7}.note{font-size:.87rem;color:var(--muted);margin:15px 0 0}.score-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:15px 0}.score{background:#edf4f8;border-radius:12px;padding:9px;text-align:center;font-size:.84rem;color:var(--muted)}.score strong{display:block;font-size:1.62rem;color:var(--ink)}.missed-list{display:flex;gap:6px 8px;padding:0;list-style:none;flex-wrap:wrap;margin-block:8px 16px}.missed-list li{background:var(--red-pale);color:var(--red);padding:4px 9px;border-radius:7px;font-weight:720;overflow-wrap:anywhere}
     .wordbank{padding:clamp(20px,3.5vw,34px)}.bank-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}.bank-controls .select-shell{width:min(100%,240px)}.bank-search{width:min(100%,290px);border:1px solid #a2b7c5;border-radius:10px;background:#f9fcfe;color:var(--ink);min-height:44px;padding:8px 10px}.bank-grade h3{margin:18px 0 8px}.word-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(134px,1fr));gap:7px}.word-chip{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--line);background:#f6fafc;border-radius:10px;padding:7px 9px;text-align:left;min-height:43px;font-weight:720;color:var(--ink);gap:4px;overflow-wrap:anywhere}.word-chip:hover{background:#e5f3ed}.word-chip svg{width:15px;height:15px;flex:none;color:var(--teal)}footer{padding:5px 0 24px;color:var(--muted);font-size:.875rem}.footer-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 14px}footer p{margin:0}
     .feedback .meaning{font-size:1rem;font-weight:720;margin-top:4px}.word-grid{grid-template-columns:repeat(auto-fill,minmax(177px,1fr))}.word-label{min-width:0}.word-meaning{display:block;color:var(--muted);font-size:.875rem;font-weight:550;line-height:1.4;margin-top:2px}.missed-list .word-meaning{color:inherit}
+    .pass-progress{margin:0 0 10px;font-weight:750}.pass-action{margin-top:16px}.pass-action .tiny{margin-top:8px}.pass-list{margin:8px 0 0;padding-inline-start:18px;font-size:.9rem;overflow-wrap:anywhere}.pass-list li + li{margin-top:5px}
     @media(min-width:751px) and (max-height:780px){main{padding-top:20px}.hero{min-height:178px;padding-block:21px}.hero h1{font-size:clamp(2.4rem,6vw,4rem)}.game{padding-block:25px}.progress{margin-bottom:17px}}
     @media(max-width:750px){.practice-layout{grid-template-columns:1fr}.side{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{min-height:174px;margin-bottom:15px}.hero-art{width:36%;opacity:.7}.game{min-height:0}.game-meta{font-size:.88rem}}
     @media(max-width:470px){.hero h1{font-size:clamp(2.08rem,10.6vw,3.2rem)}.hero-art{width:31%;right:-3%;opacity:.55}.hero p:last-child{max-width:235px}.side{grid-template-columns:1fr}.nav{min-height:56px;gap:4px}.tab{padding:8px 10px;font-size:.88rem}.brand{font-size:.96rem;gap:6px}.brand-mark{width:29px;height:29px}.brand-mark svg{width:17px;height:17px}main{padding-top:14px}.answer-row .button{padding-inline:10px}.score{font-size:.8rem}.word-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -59,6 +60,7 @@
     </section>
     <div id="practice-view" class="practice-layout">
       <section class="card game" aria-label="つづりのもんだい">
+        <p class="tiny pass-progress" id="pass-progress" role="status"></p>
         <div class="game-meta" id="game-meta"><span id="session-badge" class="badge"></span><span id="position"></span></div>
         <progress id="progress" class="progress" aria-label="答えた数" value="0" max="150"></progress>
         <div id="question-view" class="prompt">
@@ -85,6 +87,10 @@
           <div class="rows"><button type="button" class="button primary" id="again">もう一回はじめる</button><button type="button" class="button outline" id="round-review">今のまちがいをれんしゅう</button></div>
           <p class="note" id="new-round-empty" hidden>まだやっていないことばは、もうないよ。</p>
         </div>
+        <div class="pass-action" id="pass-action" hidden>
+          <button class="button primary" id="next-pass" type="button"></button>
+          <p class="tiny attention" id="pass-error" role="status" hidden></p>
+        </div>
       </section>
       <aside class="side" aria-label="れんしゅうをえらぶ">
         <section class="card panel"><h2>れんしゅうをえらぶ</h2><form class="settings" id="settings-form">
@@ -94,7 +100,9 @@
           <label class="speed"><input id="slow" type="checkbox" checked>ゆっくり読み上げる</label>
           <p class="tiny" id="new-count" role="status" hidden></p>
           <button type="submit" class="button outline full" id="start-practice">はじめる</button>
-        </form></section>
+        </form>
+        <details class="helper" id="pass-history" hidden><summary>おわった回のきろく</summary><ul class="pass-list" id="pass-list"></ul></details>
+        </section>
         <section class="card panel review-panel"><h2>まちがえたことば</h2><p id="review-count" aria-live="polite">もう一回れんしゅうすることばは、まだないよ。</p><button type="button" class="button full" id="all-review" disabled>もう一回れんしゅう</button><p class="note" id="storage-note">れんしゅうしたことばは、このブラウザーにのこるよ。</p></section>
       </aside>
     </div>
@@ -156,9 +164,14 @@
   // Keep the original review key and grade:word IDs.
   const storageKey = 'spelling-bee-lab-2027-missed-v1';
   const triedKey = 'spelling-bee-lab-2027-tried-v1';
+  const passKey = 'spelling-bee-lab-2027-passes-v1';
   let storageOk = true;
   let missedIds = new Set();
   let triedIds = new Set();
+  let pastPasses = [];
+  let passMistakes = new Map();
+  let completedAt = null;
+  let partialCounts = false;
   let session = null;
   let speechTicket = 0;
   let retainedSpeech = null;
@@ -260,24 +273,126 @@
   function loadProgress() {
     if (!storageOk) return;
     missedIds = loadWordIds(storageKey, missedIds);
-    triedIds = loadWordIds(triedKey, triedIds);
-    for (const id of missedIds) triedIds.add(id);
-  }
-  function recordAnswer(id, correct) {
-    loadProgress();
-    triedIds.add(id);
-    if (correct) missedIds.delete(id); else missedIds.add(id);
     try {
-      localStorage.setItem(triedKey, JSON.stringify([...triedIds]));
+      const stored = localStorage.getItem(passKey);
+      if (stored === null) {
+        // Import the old progress into the first pass only.
+        triedIds = loadWordIds(triedKey, triedIds);
+        for (const id of missedIds) triedIds.add(id);
+        pastPasses = [];
+        passMistakes = new Map();
+        completedAt = null;
+        partialCounts = triedIds.size > 0;
+        return;
+      }
+      const data = JSON.parse(stored);
+      if (!Array.isArray(data.tried) || !Array.isArray(data.history)) throw new Error('Invalid pass data');
+      triedIds = new Set(data.tried.filter(id => byId.has(id)));
+      pastPasses = data.history.filter(entry => entry && Array.isArray(entry.tried));
+      passMistakes = new Map(mistakeEntries(data.mistakes));
+      completedAt = data.completedAt ?? null;
+      partialCounts = data.partialCounts === true;
+    } catch { storageOk = false; }
+  }
+  function passNumber() { return pastPasses.length + 1; }
+  function passComplete() { return triedIds.size === allWords.length; }
+  function mistakeEntries(record) {
+    return Object.entries(record ?? {}).filter(([id, count]) => byId.has(id) && Number.isSafeInteger(count) && count > 0);
+  }
+  function mistakeTotal(entries) {
+    return entries.reduce((sum, [, count]) => sum + count, 0);
+  }
+  function passRecord() {
+    return {tried: [...triedIds], mistakes: Object.fromEntries(passMistakes), completedAt, partialCounts};
+  }
+  function savePass(record, history) {
+    localStorage.setItem(passKey, JSON.stringify({...record, history}));
+  }
+  function recordAnswer(id, correct, skipped) {
+    loadProgress();
+    if (session.passNumber !== passNumber()) {
+      configure();
+      return false;
+    }
+    const wasComplete = passComplete();
+    triedIds.add(id);
+    if (!wasComplete && passComplete()) completedAt = Date.now();
+    if (correct) missedIds.delete(id); else missedIds.add(id);
+    if (!correct && !skipped) passMistakes.set(id, (passMistakes.get(id) ?? 0) + 1);
+    try {
+      savePass(passRecord(), pastPasses);
       localStorage.setItem(storageKey, JSON.stringify([...missedIds]));
       storageOk = true;
     } catch { storageOk = false; }
     updateProgress();
+    return true;
+  }
+  function updatePassView() {
+    const complete = passComplete();
+    const label = partialCounts ? 'きろく後のまちがい' : 'まちがい';
+    $('pass-progress').textContent = `${passNumber()}回目：${triedIds.size} / ${allWords.length}語 ・ ${label}：${mistakeTotal([...passMistakes])}回`;
+    $('pass-action').hidden = !complete;
+    $('next-pass').textContent = `${passNumber() + 1}回目をはじめる`;
+    if (!complete) $('pass-error').hidden = true;
+
+    const records = complete ? [...pastPasses, passRecord()] : pastPasses;
+    $('pass-history').hidden = records.length === 0;
+    const list = records.map((record, i) => {
+      const li = document.createElement('li');
+      const mistakes = mistakeEntries(record.mistakes);
+      const label = record.partialCounts ? 'きろく後のまちがい' : 'まちがい';
+      const date = new Date(record.completedAt);
+      const stamp = record.completedAt && Number.isFinite(date.getTime()) ? `（${date.toLocaleDateString('ja-JP')}）` : '';
+      const title = `${i + 1}回目：${record.tried.length}語 ・ ${label}：${mistakeTotal(mistakes)}回${stamp}`;
+      if (!mistakes.length) {
+        li.textContent = title;
+        return li;
+      }
+      const details = document.createElement('details');
+      const summary = document.createElement('summary');
+      summary.textContent = title;
+      const words = document.createElement('ul');
+      words.className = 'pass-list';
+      for (const [id, count] of mistakes.sort((a, b) => b[1] - a[1])) {
+        const word = document.createElement('li');
+        word.textContent = `${byId.get(id).word}：${count}回`;
+        words.append(word);
+      }
+      details.append(summary, words);
+      li.append(details);
+      return li;
+    });
+    $('pass-list').replaceChildren(...list);
+  }
+  function startNextPass() {
+    loadProgress();
+    if (!passComplete()) { updateProgress(); return; }
+    const history = [...pastPasses, passRecord()];
+    try {
+      savePass({tried: [], mistakes: {}, completedAt: null, partialCounts: false}, history);
+      storageOk = true;
+    } catch {
+      storageOk = false;
+      updateProgress();
+      $('pass-error').textContent = 'きろくをのこせなかったので、つぎの回をはじめられないよ。';
+      $('pass-error').hidden = false;
+      return;
+    }
+    pastPasses = history;
+    triedIds = new Set();
+    passMistakes = new Map();
+    completedAt = null;
+    partialCounts = false;
+    $('grade').value = 'all';
+    $('word-mode').value = 'new';
+    $('amount').value = 'all';
+    if (configure()) listenToQuestion();
   }
   function updateProgress() {
     $('review-count').textContent = missedIds.size ? `もう一回れんしゅうすることば：${missedIds.size}語` : 'もう一回れんしゅうすることばは、まだないよ。';
     $('all-review').disabled = !missedIds.size;
     $('storage-note').textContent = storageOk ? 'れんしゅうしたことばは、このブラウザーにのこるよ。' : 'れんしゅうしたことばは、このページを見ている間だけのこるよ。';
+    updatePassView();
     updateSettings();
     if (!$('finished-view').hidden) updateAgain();
   }
@@ -320,7 +435,7 @@
     const candidates = newOnly ? newWords(pool) : pool;
     if (!candidates.length) return false;
     stopSpeech();
-    session = {pool, title, limit, newOnly, items: shuffle(candidates).slice(0, limit), index: 0, results: [], graded: false};
+    session = {pool, title, limit, newOnly, passNumber: passNumber(), items: shuffle(candidates).slice(0, limit), index: 0, results: [], graded: false};
     $('empty-view').hidden = true;
     $('game-meta').hidden = false;
     $('progress').hidden = false;
@@ -352,7 +467,7 @@
     if (focus) $('listen').focus();
   }
   function gradeAnswer(skip = false) {
-    if (session.graded) return;
+    if (!session || session.graded) return;
     const typed = $('answer').value.trim();
     if (!skip && !/^[a-z]+$/.test(normalized(typed))) {
       $('feedback').className = 'feedback';
@@ -364,9 +479,9 @@
     }
     const item = session.items[session.index];
     const correct = !skip && normalized(item.word) === normalized(typed);
+    if (!recordAnswer(item.id, correct, skip)) return;
     session.graded = true;
     session.results.push({item, correct});
-    recordAnswer(item.id, correct);
     $('progress').value = session.results.length;
     $('answer').readOnly = true;
     $('answer').removeAttribute('aria-invalid');
@@ -472,6 +587,7 @@
   });
   $('grade').addEventListener('change', updateSettings);
   $('word-mode').addEventListener('change', updateSettings);
+  $('next-pass').addEventListener('click', startNextPass);
   $('all-review').addEventListener('click', () => start(allWords.filter(item => missedIds.has(item.id)), 'まちがえたことば'));
   $('round-review').addEventListener('click', () => start(roundMisses(), '今のまちがい'));
   $('again').addEventListener('click', () => {
@@ -484,9 +600,10 @@
   $('bank-grade').addEventListener('change', renderBank);
   $('bank-search').addEventListener('input', renderBank);
   window.addEventListener('storage', event => {
-    if (event.storageArea !== localStorage || (event.key && event.key !== storageKey && event.key !== triedKey)) return;
+    if (event.storageArea !== localStorage || (event.key && event.key !== storageKey && event.key !== triedKey && event.key !== passKey)) return;
+    const previous = passNumber();
     loadProgress();
-    updateProgress();
+    if (previous !== passNumber()) configure(false); else updateProgress();
   });
   configure(false);
   </script>
