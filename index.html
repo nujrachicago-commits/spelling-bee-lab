@@ -82,16 +82,19 @@
           <div class="score-grid"><div class="score"><strong id="score-total">0</strong>もんだい</div><div class="score"><strong id="score-correct">0</strong>せいかい</div><div class="score"><strong id="score-review">0</strong>もう一回</div></div>
           <ul class="missed-list" id="round-words" aria-label="もう一回れんしゅうすることば"></ul>
           <div class="rows"><button type="button" class="button primary" id="again">もう一回はじめる</button><button type="button" class="button outline" id="round-review">今のまちがいをれんしゅう</button></div>
+          <p class="note" id="new-round-empty" hidden>まだやっていないことばは、もうないよ。</p>
         </div>
       </section>
       <aside class="side" aria-label="れんしゅうをえらぶ">
         <section class="card panel"><h2>れんしゅうをえらぶ</h2><form class="settings" id="settings-form">
           <div><label class="settinglabel" for="grade">学年</label><div class="select-shell"><select id="grade"><option value="2">Grade 2 ・ 2年生（50語）</option><option value="3">Grade 3 ・ 3年生（50語）</option><option value="4">Grade 4 ・ 4年生（50語）</option><option value="all">Grades 2〜4 ・ ミックス（150語）</option></select></div></div>
+          <div><label class="settinglabel" for="word-mode">出すことば</label><div class="select-shell"><select id="word-mode"><option value="all">ぜんぶのことば</option><option value="new">まだやっていないことば</option></select></div></div>
           <div><label class="settinglabel" for="amount">もんだいの数</label><div class="select-shell"><select id="amount"><option value="10">10もん</option><option value="20">20もん</option><option value="all">ぜんぶ</option></select></div></div>
           <label class="speed"><input id="slow" type="checkbox">ゆっくり読み上げる</label>
-          <button type="submit" class="button outline full">はじめる</button>
+          <p class="tiny" id="new-count" role="status" hidden></p>
+          <button type="submit" class="button outline full" id="start-practice">はじめる</button>
         </form></section>
-        <section class="card panel review-panel"><h2>まちがえたことば</h2><p id="review-count" aria-live="polite">もう一回れんしゅうすることばは、まだないよ。</p><button type="button" class="button full" id="all-review" disabled>もう一回れんしゅう</button><p class="note" id="storage-note">このブラウザーにのこるよ。</p></section>
+        <section class="card panel review-panel"><h2>まちがえたことば</h2><p id="review-count" aria-live="polite">もう一回れんしゅうすることばは、まだないよ。</p><button type="button" class="button full" id="all-review" disabled>もう一回れんしゅう</button><p class="note" id="storage-note">れんしゅうしたことばは、このブラウザーにのこるよ。</p></section>
       </aside>
     </div>
     <section id="bank-view" class="card wordbank" aria-labelledby="bank-title" hidden>
@@ -149,14 +152,12 @@
   const byId = new Map(allWords.map(item => [item.id, item]));
   const $ = id => document.getElementById(id);
   const normalized = value => value.trim().normalize('NFKC').toLowerCase();
-  // Keep the original key and grade:word IDs so existing review lists survive updates.
+  // Keep the original review key and grade:word IDs.
   const storageKey = 'spelling-bee-lab-2027-missed-v1';
+  const triedKey = 'spelling-bee-lab-2027-tried-v1';
   let storageOk = true;
   let missedIds = new Set();
-  try {
-    const loaded = JSON.parse(localStorage.getItem(storageKey) || '[]');
-    if (Array.isArray(loaded)) missedIds = new Set(loaded.filter(id => byId.has(id)));
-  } catch { storageOk = false; }
+  let triedIds = new Set();
   let session = null;
   let speechTicket = 0;
   let retainedSpeech = null;
@@ -209,26 +210,71 @@
       }, 3500);
     } catch { fallback(); }
   }
-  function reviewStats(save = false) {
-    if (save) {
-      try { localStorage.setItem(storageKey, JSON.stringify([...missedIds])); storageOk = true; }
-      catch { storageOk = false; }
+  function loadWordIds(key, fallback) {
+    try {
+      const ids = JSON.parse(localStorage.getItem(key) || '[]');
+      return Array.isArray(ids) ? new Set(ids.filter(id => byId.has(id))) : new Set();
+    } catch {
+      storageOk = false;
+      return fallback;
     }
+  }
+  function loadProgress() {
+    if (!storageOk) return;
+    missedIds = loadWordIds(storageKey, missedIds);
+    triedIds = loadWordIds(triedKey, triedIds);
+    for (const id of missedIds) triedIds.add(id);
+  }
+  function recordAnswer(id, correct) {
+    loadProgress();
+    triedIds.add(id);
+    if (correct) missedIds.delete(id); else missedIds.add(id);
+    try {
+      localStorage.setItem(triedKey, JSON.stringify([...triedIds]));
+      localStorage.setItem(storageKey, JSON.stringify([...missedIds]));
+      storageOk = true;
+    } catch { storageOk = false; }
+    updateProgress();
+  }
+  function updateProgress() {
     $('review-count').textContent = missedIds.size ? `もう一回れんしゅうすることば：${missedIds.size}語` : 'もう一回れんしゅうすることばは、まだないよ。';
     $('all-review').disabled = !missedIds.size;
-    $('storage-note').textContent = storageOk ? 'このブラウザーにのこるよ。' : 'このページを見ている間だけのこるよ。';
+    $('storage-note').textContent = storageOk ? 'れんしゅうしたことばは、このブラウザーにのこるよ。' : 'れんしゅうしたことばは、このページを見ている間だけのこるよ。';
+    updateSettings();
+    if (!$('finished-view').hidden) updateAgain();
+  }
+  function gradeWords(grade) {
+    return grade === 'all' ? allWords : allWords.filter(item => item.grade === grade);
+  }
+  function newWords(pool) {
+    return pool.filter(item => !triedIds.has(item.id));
+  }
+  function updateSettings() {
+    const newOnly = $('word-mode').value === 'new';
+    const stat = $('new-count');
+    const count = newOnly ? newWords(gradeWords($('grade').value)).length : 0;
+    stat.hidden = !newOnly;
+    stat.textContent = !newOnly ? '' : count ? `あと${count}語あるよ。` : 'まだやっていないことばは、もうないよ。';
+    $('start-practice').disabled = newOnly && count === 0;
   }
   function configure() {
+    loadProgress();
+    updateProgress();
     const grade = $('grade').value;
-    const limit = $('amount').value;
-    const pool = grade === 'all' ? allWords : allWords.filter(item => item.grade === grade);
-    start(pool, grade === 'all' ? 'Grades 2〜4・ミックス' : `Grade ${grade}`, limit === 'all' ? pool.length : Number(limit));
+    const amount = $('amount').value;
+    const pool = gradeWords(grade);
+    const title = grade === 'all' ? 'Grades 2〜4・ミックス' : `Grade ${grade}`;
+    start(pool, title, {
+      limit: amount === 'all' ? pool.length : Number(amount),
+      newOnly: $('word-mode').value === 'new'
+    });
   }
-  function start(pool, title, limit = pool.length, focus = true) {
-    if (!pool.length) return;
+  function start(pool, title, {limit = pool.length, newOnly = false, focus = true} = {}) {
+    const candidates = newOnly ? newWords(pool) : pool;
+    if (!candidates.length) return;
     stopSpeech();
-    session = {pool: [...pool], title, limit, items: shuffle(pool).slice(0, limit), index: 0, results: [], graded: false};
-    $('session-badge').textContent = title;
+    session = {pool, title, limit, newOnly, items: shuffle(candidates).slice(0, limit), index: 0, results: [], graded: false};
+    $('session-badge').textContent = newOnly ? `${title} ・ はじめて` : title;
     $('progress').max = session.items.length;
     drawQuestion(focus);
   }
@@ -269,8 +315,7 @@
     const correct = !skip && normalized(item.word) === normalized(typed);
     session.graded = true;
     session.results.push({item, correct});
-    if (correct) missedIds.delete(item.id); else missedIds.add(item.id);
-    reviewStats(true);
+    recordAnswer(item.id, correct);
     $('progress').value = session.results.length;
     $('answer').readOnly = true;
     $('answer').removeAttribute('aria-invalid');
@@ -294,6 +339,12 @@
     $('next').focus();
   }
   function roundMisses() { return session.results.filter(r => !r.correct).map(r => r.item); }
+  function updateAgain() {
+    const empty = session.newOnly && !newWords(session.pool).length;
+    $('again').textContent = session.newOnly ? 'まだのことばでつづける' : 'もう一回はじめる';
+    $('again').hidden = empty;
+    $('new-round-empty').hidden = !empty;
+  }
   function finished() {
     stopSpeech();
     const misses = roundMisses();
@@ -307,6 +358,7 @@
     $('round-words').replaceChildren(...misses.map(item => { const li = document.createElement('li'); li.append(wordLabel(item)); return li; }));
     $('round-words').hidden = misses.length === 0;
     $('round-review').hidden = misses.length === 0;
+    updateAgain();
     $('finished-title').focus();
   }
   function showPage(bank) {
@@ -361,15 +413,27 @@
   $('show-answer').addEventListener('click', () => gradeAnswer(true));
   $('next').addEventListener('click', () => { if (!session.graded) return; if (++session.index === session.items.length) finished(); else drawQuestion(); });
   $('settings-form').addEventListener('submit', event => { event.preventDefault(); configure(); });
+  $('grade').addEventListener('change', updateSettings);
+  $('word-mode').addEventListener('change', updateSettings);
   $('all-review').addEventListener('click', () => start(allWords.filter(item => missedIds.has(item.id)), 'まちがえたことば'));
   $('round-review').addEventListener('click', () => start(roundMisses(), '今のまちがい'));
-  $('again').addEventListener('click', () => start(session.pool, session.title, session.limit));
+  $('again').addEventListener('click', () => {
+    loadProgress();
+    updateProgress();
+    start(session.pool, session.title, {limit: session.limit, newOnly: session.newOnly});
+  });
   $('practice-tab').addEventListener('click', () => showPage(false));
   $('bank-tab').addEventListener('click', () => showPage(true));
   $('bank-grade').addEventListener('change', renderBank);
   $('bank-search').addEventListener('input', renderBank);
-  reviewStats();
-  start(allWords.filter(item => item.grade === '2'), 'Grade 2', 10, false);
+  window.addEventListener('storage', event => {
+    if (event.storageArea !== localStorage || (event.key && event.key !== storageKey && event.key !== triedKey)) return;
+    loadProgress();
+    updateProgress();
+  });
+  loadProgress();
+  updateProgress();
+  start(gradeWords('2'), 'Grade 2', {limit: 10, focus: false});
   </script>
 </body>
 </html>
