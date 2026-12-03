@@ -271,9 +271,9 @@
       for (const id of ['game-meta', 'progress', 'question-view', 'finished-view']) $(id).hidden = true;
       $('empty-view').hidden = false;
       if (focus) $('empty-title').focus();
-      return;
+      return false;
     }
-    start(pool, title, {
+    return start(pool, title, {
       limit: amount === 'all' ? pool.length : Number(amount),
       newOnly: $('word-mode').value === 'new',
       focus
@@ -281,7 +281,7 @@
   }
   function start(pool, title, {limit = pool.length, newOnly = false, focus = true} = {}) {
     const candidates = newOnly ? newWords(pool) : pool;
-    if (!candidates.length) return;
+    if (!candidates.length) return false;
     stopSpeech();
     session = {pool, title, limit, newOnly, items: shuffle(candidates).slice(0, limit), index: 0, results: [], graded: false};
     $('empty-view').hidden = true;
@@ -290,6 +290,7 @@
     $('session-badge').textContent = newOnly ? `${title} ・ はじめて` : title;
     $('progress').max = session.items.length;
     drawQuestion(focus);
+    return true;
   }
   function drawQuestion(focus = true) {
     stopSpeech();
@@ -419,14 +420,19 @@
     $('word-groups').replaceChildren(...sections);
     $('bank-count').textContent = count ? `${count}語` : '見つからなかったよ。';
   }
-  $('listen').addEventListener('click', () => {
+  function listenToQuestion() {
+    if (!session) return;
     $('listen-label').textContent = 'もう一回聞く';
     say(session.items[session.index].word, $('audio-status'));
-  });
+  }
+  $('listen').addEventListener('click', listenToQuestion);
   $('answer-form').addEventListener('submit', event => { event.preventDefault(); gradeAnswer(); });
   $('show-answer').addEventListener('click', () => gradeAnswer(true));
   $('next').addEventListener('click', () => { if (!session.graded) return; if (++session.index === session.items.length) finished(); else drawQuestion(); });
-  $('settings-form').addEventListener('submit', event => { event.preventDefault(); configure(); });
+  $('settings-form').addEventListener('submit', event => {
+    event.preventDefault();
+    if (configure()) listenToQuestion();
+  });
   $('grade').addEventListener('change', updateSettings);
   $('word-mode').addEventListener('change', updateSettings);
   $('all-review').addEventListener('click', () => start(allWords.filter(item => missedIds.has(item.id)), 'まちがえたことば'));
