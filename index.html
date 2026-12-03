@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14283a">
+  <meta name="description" content="Grade 2〜4の150語を、聞いてつづるSpelling Bee練習。答え合わせで日本語の意味も確認できます。">
+  <title>Spelling Bee Lab | 聞いてつづる英単語</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='m24 2 19 11v22L24 46 5 35V13z' fill='%23ffd461'/%3E%3Cpath d='M17 16h8a5 5 0 0 1 0 10h-8m0-10v20h9a5 5 0 0 0 0-10h-9' stroke='%2314283a' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+  <style>
+    :root{color-scheme:light;--ink:#14283a;--muted:#526676;--bg:#edf4f8;--paper:#fff;--line:#d2e0ea;--gold:#ffd461;--gold-hover:#ffca3d;--teal:#005955;--teal-pale:#e4f4ef;--red:#8c3425;--red-pale:#fff0e8;--radius:22px;font-family:system-ui,-apple-system,"Segoe UI",Meiryo,sans-serif;font-size:16px;line-height:1.55;color:var(--ink);background:var(--bg)}
+    *{box-sizing:border-box}body{margin:0}button,select,input{font:inherit}button,select{cursor:pointer}button{touch-action:manipulation}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #087c9d;outline-offset:3px}button:disabled{cursor:not-allowed;opacity:.56}[hidden]{display:none!important}
+    .wrap{max-width:1150px;margin:auto;padding-inline:clamp(16px,4vw,44px)}
+    header{background:#fff;border-bottom:1px solid var(--line)}.nav{min-height:69px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:9px}.brand{display:flex;align-items:center;gap:10px;font-size:1.07rem;font-weight:850;white-space:nowrap;letter-spacing:-.018em}.brand-mark{width:35px;height:35px;display:grid;place-items:center;background:var(--gold);border-radius:11px;color:var(--ink)}.nav-actions{display:flex;gap:6px}.tab{border:0;background:transparent;border-radius:999px;padding:9px 15px;color:var(--muted);font-size:.93rem;font-weight:750;min-height:44px}.tab[aria-pressed=true]{background:#dfedf4;color:var(--ink)}.tab:hover{background:#edf4f8}
+    main{padding-block:26px 20px}.hero{position:relative;isolation:isolate;overflow:hidden;min-height:208px;background:radial-gradient(ellipse at 77% 25%,#214557 0%,#14283a 62%);color:white;border-radius:26px;display:flex;align-items:center;padding:26px clamp(21px,4vw,44px);margin-bottom:22px}.hero-copy{position:relative;z-index:1}.eyebrow{font-weight:850;letter-spacing:.12em;font-size:.88rem;margin:0 0 7px;color:var(--teal)}.hero .eyebrow{color:#ffd878}.hero h1{font-size:clamp(2.35rem,7vw,4.75rem);font-weight:900;letter-spacing:-.065em;line-height:.96;margin:0 0 14px}.hero p:last-child{max-width:500px;margin:0;color:#e2edf2;font-weight:620;font-size:clamp(.92rem,2.1vw,1.09rem)}.hero-art{position:absolute;inset:0 0 0 auto;width:min(38%,360px);height:100%;object-fit:contain;opacity:.95;pointer-events:none}
+    .practice-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,310px);gap:19px;align-items:start}.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 7px 18px #1a3c4d09}.game{padding:clamp(20px,3.2vw,35px);min-width:0}.side{display:grid;gap:15px}.panel{padding:20px}.panel h2,.wordbank h2{font-size:1.18rem;line-height:1.3;margin:0 0 12px;font-weight:850;letter-spacing:-.015em}
+    .game-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.94rem;font-weight:800}.badge{display:inline-flex;background:#eaf2ff;color:#18486c;padding:4px 11px;border-radius:999px;font-size:.88rem;line-height:1.55}.progress{width:100%;height:8px;display:block;background:#e5eef3;border:0;border-radius:99px;overflow:hidden;margin:12px 0 22px}.progress::-webkit-progress-bar{background:#e5eef3}.progress::-webkit-progress-value{background:#338c83;transition:width .22s}.progress::-moz-progress-bar{background:#338c83}
+    .prompt h2,.finished h2{font-weight:900;letter-spacing:-.034em;font-size:clamp(1.65rem,4vw,2.45rem);line-height:1.18;margin:0 0 8px}.description{margin:0 0 16px;color:var(--muted)}.button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:10px 15px;border:1px solid transparent;border-radius:13px;color:var(--ink);font-weight:790;background:#eaf2f8;text-align:center}.button:hover{background:#dcebf2}.button svg,.brand-mark svg{width:21px;height:21px;flex:none}.button.primary{background:var(--gold);color:var(--ink);border-color:#edb94a;box-shadow:0 3px 0 #d8ac49}.button.primary:hover{background:var(--gold-hover)}.button.outline{background:#fff;border-color:var(--line)}.button.outline:hover{background:#edf4f8}.button.ink{background:var(--ink);color:white}.button.ink:hover{background:#26455a}.button.linklike{background:transparent;color:var(--teal);text-decoration:underline;text-underline-offset:3px;padding-inline:9px}.button.linklike:hover{background:var(--teal-pale)}.listen{font-size:1.12rem;min-height:58px;padding-inline:19px}.rows{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px}.audio-status{color:var(--muted);font-size:.875rem;margin:8px 0 0}.attention{color:var(--red)!important}
+    form{margin-top:18px}.fieldlabel,.settinglabel{display:block;font-size:.92rem;font-weight:800;margin-bottom:6px}.answer-row{display:flex;gap:8px}.answer{color:var(--ink);border:1px solid #91aabd;background:#fcfdff;border-radius:12px;min-width:0;min-height:53px;width:100%;padding:10px 13px;font-size:1.24rem;letter-spacing:.04em}.answer::placeholder{color:#657887;font-size:1rem;letter-spacing:0}.answer:read-only{background:#ebf0f4}.answer-row .button{white-space:nowrap;flex:none}.bottom-actions{margin-top:10px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.bottom-actions .button{font-size:.93rem}
+    .feedback{border-radius:13px;padding:12px 14px;margin-top:16px;background:#f3f7fb;color:var(--ink)}.feedback.correct{background:var(--teal-pale);color:var(--teal)}.feedback.missed{background:var(--red-pale);color:var(--red)}.feedback strong{display:block;margin-top:3px;font-size:1.35rem;overflow-wrap:anywhere;letter-spacing:.015em}.feedback p{margin:0}.feedback .typed{font-size:.9rem;margin-top:3px;overflow-wrap:anywhere}.helper{border:1px dashed #9fb6c5;border-radius:13px;margin-top:13px;padding:10px 13px;background:#f6fafc}.helper summary{font-size:.94rem;font-weight:750;cursor:pointer}.helper p{margin:6px 0 0;color:var(--muted);font-size:.9rem}.helper strong{font-size:1.45rem;color:var(--ink);margin-left:5px}
+    .settings{display:grid;gap:12px}.select-shell{position:relative}.select-shell::after{content:"";pointer-events:none;position:absolute;right:15px;top:19px;width:7px;height:7px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg)}select{appearance:none;width:100%;border:1px solid #a2b7c5;border-radius:10px;background:#f9fcfe;color:var(--ink);padding:9px 34px 9px 11px;min-height:44px}.panel .button.full{width:100%}.settings .speed{display:flex;align-items:center;gap:8px;color:var(--muted);min-height:28px}.speed input{width:18px;height:18px;accent-color:#147268;margin:0}.tiny{font-size:.88rem;color:var(--muted);margin:0}.review-panel{background:#e2f2ed;border-color:#b9d8cd}.review-panel h2{color:var(--teal);margin-bottom:6px}.review-panel p{margin:0 0 12px;color:#234a45}.review-panel .button{background:#fff;border-color:#a8ccc0}.review-panel .button:hover{background:#f3faf7}.note{font-size:.87rem;color:var(--muted);margin:15px 0 0}.score-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:15px 0}.score{background:#edf4f8;border-radius:12px;padding:9px;text-align:center;font-size:.84rem;color:var(--muted)}.score strong{display:block;font-size:1.62rem;color:var(--ink)}.missed-list{display:flex;gap:6px 8px;padding:0;list-style:none;flex-wrap:wrap;margin-block:8px 16px}.missed-list li{background:var(--red-pale);color:var(--red);padding:4px 9px;border-radius:7px;font-weight:720;overflow-wrap:anywhere}
+    .wordbank{padding:clamp(20px,3.5vw,34px)}.bank-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}.bank-controls .select-shell{width:min(100%,240px)}.bank-search{width:min(100%,290px);border:1px solid #a2b7c5;border-radius:10px;background:#f9fcfe;color:var(--ink);min-height:44px;padding:8px 10px}.bank-grade h3{margin:18px 0 8px}.word-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(134px,1fr));gap:7px}.word-chip{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--line);background:#f6fafc;border-radius:10px;padding:7px 9px;text-align:left;min-height:43px;font-weight:720;color:var(--ink);gap:4px;overflow-wrap:anywhere}.word-chip:hover{background:#e5f3ed}.word-chip svg{width:15px;height:15px;flex:none;color:var(--teal)}footer{padding:5px 0 24px;color:var(--muted);font-size:.875rem}.footer-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 14px}footer p{margin:0}
+    .feedback .meaning{font-size:1rem;font-weight:720;margin-top:4px}.word-grid{grid-template-columns:repeat(auto-fill,minmax(177px,1fr))}.word-label{min-width:0}.word-meaning{display:block;color:var(--muted);font-size:.875rem;font-weight:550;line-height:1.4;margin-top:2px}.missed-list .word-meaning{color:inherit}
+    @media(min-width:751px) and (max-height:780px){main{padding-top:20px}.hero{min-height:178px;padding-block:21px}.hero h1{font-size:clamp(2.4rem,6vw,4rem)}.game{padding-block:25px}.progress{margin-bottom:17px}}
+    @media(max-width:750px){.practice-layout{grid-template-columns:1fr}.side{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{min-height:174px;margin-bottom:15px}.hero-art{width:36%;opacity:.7}.game{min-height:0}.game-meta{font-size:.88rem}}
+    @media(max-width:470px){.hero h1{font-size:clamp(2.08rem,10.6vw,3.2rem)}.hero-art{width:31%;right:-3%;opacity:.55}.hero p:last-child{max-width:235px}.side{grid-template-columns:1fr}.nav{min-height:56px;gap:4px}.tab{padding:8px 10px;font-size:.88rem}.brand{font-size:.96rem;gap:6px}.brand-mark{width:29px;height:29px}.brand-mark svg{width:17px;height:17px}main{padding-top:14px}.answer-row .button{padding-inline:10px}.score{font-size:.8rem}.word-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+    <symbol id="icon-sound" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3Zm13 0a4 4 0 0 1 0 6m2.5-8.5a7.8 7.8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-bee" viewBox="0 0 24 24"><path d="M8 6c1-3 5-3 6 0m-3 1c-4-9-11-3-6 2m9-2c3-5 8-3 6 1m-2 3c4 2 3 7-1 8l-5 2-5-2c-4-1-5-6-1-8l6-3 6 3ZM5 13l14 4M7 10l13 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+  <header><div class="wrap nav">
+    <div class="brand" lang="en"><span class="brand-mark"><svg aria-hidden="true"><use href="#icon-bee"></use></svg></span> Spelling Bee Lab</div>
+    <nav class="nav-actions" aria-label="ページ"><button class="tab" id="practice-tab" type="button" aria-pressed="true" aria-controls="practice-view">れんしゅう</button><button class="tab" id="bank-tab" type="button" aria-pressed="false" aria-controls="bank-view">単語リスト</button></nav>
+  </div></header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="site-title">
+      <div class="hero-copy"><p class="eyebrow" lang="en">LISTEN · SPELL · REPEAT</p><h1 id="site-title" lang="en">Spelling Bee</h1><p>聞いて、つづって、もう一回。<br>2〜4年生の単語を、家でれんしゅう。</p></div>
+      <svg class="hero-art" viewBox="0 0 330 222" fill="none" aria-hidden="true">
+        <g stroke="#79aeac" stroke-width="1.3" opacity=".36"><path d="m175 24 27-16 28 16v32l-28 16-27-16zM230 56l28-16 28 16v32l-28 16-28-16zM286 88l28-16 27 16v32l-27 16-28-16zM230 120l28-16 28 16v32l-28 16-28-16zM175 152l27-16 28 16v32l-28 16-27-16z"/></g>
+        <path d="M4 185c39 10 55-35 93-27 28 6 20 40-8 38-19-2-15-23-4-31 9-7 26-9 42-10" stroke="#94bfb9" stroke-width="2" stroke-dasharray="3 8" stroke-linecap="round"/>
+        <g transform="translate(111 43) rotate(-15 83 69)">
+          <path d="M73 80C56 68 45 42 48 24c4-26 39-22 45 3 5 19-4 36-20 53Z" fill="#afe2e2" stroke="#14283a" stroke-width="3"/>
+          <path d="M91 76C89 56 102 33 119 24c27-14 42 12 27 30-12 14-31 24-55 22Z" fill="#d9f5ef" stroke="#14283a" stroke-width="3"/>
+          <path d="m25 108-15 6 15 8" fill="#ffd461" stroke="#14283a" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M22 111c-3-22 18-41 48-44 32-4 58 7 64 28 7 24-14 45-46 50-31 5-63-7-66-34Z" fill="#ffd461" stroke="#14283a" stroke-width="3"/>
+          <path d="M42 75c-7 18-4 46 9 67m14-75c-7 20-3 54 11 78m18-77c-7 17-4 52 8 73" stroke="#14283a" stroke-width="12"/>
+          <path d="M101 97c-2-23 15-40 36-40 23 0 39 17 39 39 0 21-16 39-39 40-21 0-35-16-36-39Z" fill="#ffd461" stroke="#14283a" stroke-width="3"/>
+          <path d="M135 58c-3-8-7-12-13-14m29 15c2-8 7-13 13-15" stroke="#ffd461" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="123" cy="44" r="4" fill="#ffd461"/><circle cx="165" cy="44" r="4" fill="#ffd461"/>
+          <path d="M136 91v4m20-4v4m-15 10q6 6 12-1" stroke="#14283a" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="129" cy="104" r="4" fill="#f59d75"/><circle cx="162" cy="102" r="4" fill="#f59d75"/>
+        </g>
+        <path d="M79 52v20m-10-10h20m184 88v16m-8-8h16" stroke="#ffd461" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+    </section>
+    <div id="practice-view" class="practice-layout">
+      <section class="card game" aria-label="スペリングの問題">
+        <div class="game-meta"><span id="session-badge" class="badge">Grade 2</span><span id="position">1 / 10 問</span></div>
+        <progress id="progress" class="progress" aria-label="れんしゅうの進み具合" value="0" max="10"></progress>
+        <div id="question-view" class="prompt">
+          <h2 id="question-title" tabindex="-1">単語を聞こう</h2>
+          <p class="description">聞こえた単語のつづりを、英語で入力しよう。</p>
+          <div class="rows">
+            <button class="button primary listen" type="button" id="listen"><svg aria-hidden="true"><use href="#icon-sound"></use></svg><span id="listen-label">単語を聞く</span></button>
+          </div>
+          <p class="audio-status" id="audio-status" role="status">何度でも聞き直せます。</p>
+          <form id="answer-form" novalidate>
+            <label for="answer" class="fieldlabel">つづり</label>
+            <div class="answer-row"><input id="answer" class="answer" lang="en" type="text" enterkeyhint="done" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="64" placeholder="a, b, c …"><button class="button ink" id="check" type="submit">答え合わせ</button></div>
+          </form>
+          <div class="feedback" id="feedback" role="status" hidden></div>
+          <div class="bottom-actions"><button type="button" id="show-answer" class="button outline">わからない・答えを見る</button><button type="button" id="next" class="button ink" hidden>次の問題</button></div>
+          <details id="helper" class="helper"><summary>読み上げが使えないとき</summary><p>出題する人だけが下の単語を見て、声に出して読んでください。</p><strong id="helper-word" lang="en"></strong></details>
+        </div>
+        <div class="finished" id="finished-view" hidden>
+          <p class="eyebrow" lang="en">ROUND COMPLETE</p><h2 id="finished-title" tabindex="-1">おつかれさま！</h2>
+          <p class="description" id="result-message"></p>
+          <div class="score-grid"><div class="score"><strong id="score-total">0</strong>出題</div><div class="score"><strong id="score-correct">0</strong>正解</div><div class="score"><strong id="score-review">0</strong>もう一度</div></div>
+          <ul class="missed-list" id="round-words" aria-label="今回復習する単語"></ul>
+          <div class="rows"><button type="button" class="button primary" id="again">もう一度はじめる</button><button type="button" class="button outline" id="round-review">このラウンドを復習</button></div>
+        </div>
+      </section>
+      <aside class="side" aria-label="れんしゅう設定">
+        <section class="card panel"><h2>出題設定</h2><form class="settings" id="settings-form">
+          <div><label class="settinglabel" for="grade">単語の範囲</label><div class="select-shell"><select id="grade"><option value="2">Grade 2 ・ 2年生（50語）</option><option value="3">Grade 3 ・ 3年生（50語）</option><option value="4">Grade 4 ・ 4年生（50語）</option><option value="all">Grades 2〜4 ・ ミックス（150語）</option></select></div></div>
+          <div><label class="settinglabel" for="amount">問題数</label><div class="select-shell"><select id="amount"><option value="10">10問</option><option value="20">20問</option><option value="all">全問</option></select></div></div>
+          <label class="speed"><input id="slow" type="checkbox">ゆっくり読み上げる</label>
+          <button type="submit" class="button outline full">この設定ではじめる</button>
+        </form></section>
+        <section class="card panel review-panel"><h2>まちがい復習</h2><p id="review-count" aria-live="polite">復習する単語はまだありません。</p><button type="button" class="button full" id="all-review" disabled>まちがえた単語を練習</button><p class="note" id="storage-note">復習リストはこのブラウザーに保存。</p></section>
+      </aside>
+    </div>
+    <section id="bank-view" class="card wordbank" aria-labelledby="bank-title" hidden>
+      <p class="eyebrow" lang="en">WORD BANK</p><h2 id="bank-title" tabindex="-1">単語リスト</h2><p class="description">英語と日本語の意味を確認できます。単語を押すと、英語で読み上げます。</p>
+      <div class="bank-controls"><div class="select-shell"><select id="bank-grade" aria-label="表示する学年"><option value="all">すべての学年</option><option value="2">Grade 2 ・ 2年生</option><option value="3">Grade 3 ・ 3年生</option><option value="4">Grade 4 ・ 4年生</option></select></div><input class="bank-search" type="search" id="bank-search" aria-label="単語を検索" placeholder="単語を検索" autocomplete="off" spellcheck="false"></div>
+      <p class="tiny" id="bank-count" role="status"></p><p class="audio-status" id="bank-audio" role="status"></p><div id="word-groups"></div>
+    </section>
+    <noscript><p>この練習サイトを使うには、ブラウザーでJavaScriptを有効にしてください。</p></noscript>
+  </main>
+  <footer><div class="wrap footer-row"><p>家庭練習用 ・ 本番のルールや出題順を再現するものではありません。</p><p lang="en">2026–2027 Study Words · Grades 2–4</p></div></footer>
+  <script>
+  'use strict';
+  // Teacher's three assigned 2026–2027 word sheets, in printed row order.
+  const WORDS = {
+    2: `chips beans mouth spray year truth paper rabbit feed tallest inside frozen speak cliffs whale market flock crunch lizard beware sparkle sweater nurse wrong hopped money cabin darkness always sprout carve shadows morning alive earth friend lovely return half swift grandfather footprints fear thirsty peer gentle riddle voice peach pancake`.split(' '),
+    3: `illness lead groan sloth knit cloak parade whistle total indoors trouble relax finish holiday safety stout spiders entire library guide hospital mustard company ginger narrow medium pennies hiking foolish afraid remember result charming source pearls tangy beasts shivering barge grumpily smoothly cottage humble seventy dangle distance breeze soared frazzled bamboo`.split(' '),
+    4: `buttons cuddle puffy tiptoed clever basement burlap wetlands invite butterflies kelp property carefully sniffling beneath tractor permit awning fickle relief lunar boycotting molten elite woven proclaim thimble custody granola warrior rigid fierce laughter salary disappear hurdler lounge jovial inferior December duration dictionary business reinstate examine versus lullaby opposite tissues marlin`.split(' '),
+  };
+  // Short learning glosses, not official contest definitions. Some words have more than one common meaning.
+  const MEANINGS = {
+    chips: 'ポテトチップス／小さなかけら', beans: '豆', mouth: '口', spray: '霧のように吹きかける／しぶき', year: '年',
+    truth: '真実・本当のこと', paper: '紙', rabbit: 'うさぎ', feed: '食べ物をあげる', tallest: 'いちばん背が高い',
+    inside: '内側・中に', frozen: '凍った', speak: '話す', cliffs: '崖（がけ）', whale: 'クジラ',
+    market: '市場・店', flock: '鳥や羊の群れ', crunch: 'バリバリかむ／バリッという音', lizard: 'トカゲ', beware: '気をつける・用心する',
+    sparkle: 'きらきら光る', sweater: 'セーター', nurse: '看護師', wrong: '間違っている', hopped: 'ぴょんと跳んだ',
+    money: 'お金', cabin: '小屋／乗り物の客室', darkness: '暗やみ', always: 'いつも', sprout: '芽が出る／芽',
+    carve: '彫る／切り分ける', shadows: '影', morning: '朝', alive: '生きている', earth: '地球／土',
+    friend: '友だち', lovely: 'すてきな・かわいらしい', return: '戻る／返す', half: '半分', swift: 'すばやい',
+    grandfather: 'おじいさん・祖父', footprints: '足あと', fear: '恐れ／怖がる', thirsty: 'のどが渇いた', peer: '同じ年ごろや立場の人／じっと見る',
+    gentle: 'やさしい・おだやかな', riddle: 'なぞなぞ', voice: '声', peach: '桃', pancake: 'パンケーキ',
+
+    illness: '病気', lead: '導く（リード）／鉛（レッド）', groan: 'うめく／うめき声', sloth: 'ナマケモノ／怠けること', knit: '編み物をする・編む',
+    cloak: 'マント／覆い隠す', parade: 'パレード・行進', whistle: '口笛を吹く／笛', total: '合計・全部の', indoors: '屋内で',
+    trouble: '困ったこと・問題', relax: 'くつろぐ', finish: '終える・仕上げる', holiday: '祝日・休暇', safety: '安全',
+    stout: 'がっしりした・丈夫な', spiders: 'クモ', entire: '全部の・まるごとの', library: '図書館', guide: '案内する／案内役',
+    hospital: '病院', mustard: 'マスタード・からし', company: '会社／一緒にいる人', ginger: 'ショウガ', narrow: '幅がせまい',
+    medium: '中くらいの／手段', pennies: '1セント硬貨（複数）', hiking: 'ハイキング・山歩き', foolish: 'おろかな・よく考えていない', afraid: '怖がっている・心配している',
+    remember: '覚えている／思い出す', result: '結果', charming: '魅力のある・すてきな', source: 'もと・出どころ', pearls: '真珠',
+    tangy: '酸味がきいた', beasts: 'けもの・動物', shivering: '（寒さなどで）震えている', barge: 'はしけ（荷物を運ぶ船）／ずかずか入る', grumpily: '不機嫌そうに',
+    smoothly: 'なめらかに・すんなりと', cottage: '小さな家・コテージ', humble: 'いばらない・ひかえめな', seventy: '70（七十）', dangle: 'ぶら下がる／ぶら下げる',
+    distance: '距離・へだたり', breeze: 'そよ風', soared: '空高く舞い上がった／急に上がった', frazzled: 'くたくたで落ち着かない', bamboo: '竹',
+
+    buttons: 'ボタン', cuddle: 'ぎゅっと抱きしめる', puffy: 'ふくらんだ・はれぼったい', tiptoed: 'つま先でそっと歩いた', clever: 'かしこい・頭の回転が速い',
+    basement: '地下室', burlap: '目の粗い麻布', wetlands: '湿地（水の多い土地）', invite: '招待する・誘う', butterflies: 'チョウ',
+    kelp: 'コンブなどの大きな海藻', property: '持ち物・財産／性質', carefully: '注意深く・ていねいに', sniffling: '鼻をすすっている', beneath: '〜の下に',
+    tractor: 'トラクター（農作業などに使う車）', permit: '許可する／許可証', awning: '窓や店先の日よけ', fickle: '気が変わりやすい', relief: 'ほっとすること・安心／苦しさがやわらぐこと',
+    lunar: '月の・月に関する', boycotting: '抗議して買ったり参加したりしないこと', molten: '熱で溶けた', elite: '選ばれた人たち／一流の', woven: '織られた・編まれた',
+    proclaim: '公に宣言する', thimble: '指ぬき（針から指を守る道具）', custody: '保護・監護／拘束', granola: 'オーツ麦などを焼いたシリアル', warrior: '戦士',
+    rigid: '硬くて曲がらない／厳格な', fierce: '激しい・どう猛な', laughter: '笑い・笑い声', salary: '給料', disappear: '消える・見えなくなる',
+    hurdler: 'ハードル走の選手', lounge: '休憩室／のんびりくつろぐ', jovial: '陽気な・楽しそうな', inferior: '質やランクが低い・劣る', December: '12月',
+    duration: '続いている時間・期間', dictionary: '辞書', business: '仕事・商売／会社', reinstate: '元の地位や状態に戻す', examine: 'よく調べる・検査する',
+    versus: '〜対〜・〜と比べて', lullaby: '子守歌', opposite: '反対の・向かい側の', tissues: 'ティッシュペーパー／（体の）組織', marlin: 'カジキ（くちばしの長い魚）',
+  };
+  const allWords = Object.entries(WORDS).flatMap(([grade, words]) => words.map(word => ({grade, word, meaning: MEANINGS[word], id: `${grade}:${word}`})));
+  const byId = new Map(allWords.map(item => [item.id, item]));
+  const $ = id => document.getElementById(id);
+  const normalized = value => value.trim().normalize('NFKC').toLowerCase();
+  // Keep the original key and grade:word IDs so existing review lists survive updates.
+  const storageKey = 'spelling-bee-lab-2027-missed-v1';
+  let storageOk = true;
+  let missedIds = new Set();
+  try {
+    const loaded = JSON.parse(localStorage.getItem(storageKey) || '[]');
+    if (Array.isArray(loaded)) missedIds = new Set(loaded.filter(id => byId.has(id)));
+  } catch { storageOk = false; }
+  let session = null;
+  let speechTicket = 0;
+  let retainedSpeech = null;
+
+  function shuffle(items) {
+    const copy = [...items];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+  function stopSpeech() {
+    speechTicket++;
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    retainedSpeech = null;
+  }
+  function say(word, status) {
+    stopSpeech();
+    const token = speechTicket;
+    const fallback = () => {
+      if (token !== speechTicket) return;
+      status.textContent = status === $('audio-status')
+        ? '読み上げができません。「読み上げが使えないとき」から出題できます。'
+        : '読み上げができません。この端末の英語音声や音量を確認してください。';
+      status.classList.add('attention');
+    };
+    status.classList.remove('attention');
+    if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) { fallback(); return; }
+    status.textContent = '音声を準備しています…';
+    try {
+      const synth = window.speechSynthesis;
+      const voices = synth.getVoices().filter(v => /^en(?:[-_]|$)/i.test(v.lang));
+      const rank = v => (/^en[-_]US$/i.test(v.lang) ? 2 : 0) + (v.localService ? 4 : 0);
+      const utterance = new SpeechSynthesisUtterance(word);
+      const voice = voices.sort((a, b) => rank(b) - rank(a))[0];
+      utterance.lang = voice?.lang || 'en-US';
+      if (voice) utterance.voice = voice;
+      utterance.rate = $('slow').checked ? .68 : .88;
+      utterance.onstart = () => { if (token === speechTicket) status.textContent = '読み上げ中…'; };
+      utterance.onend = () => { if (token === speechTicket) status.textContent = '何度でも聞き直せます。'; };
+      utterance.onerror = fallback;
+      retainedSpeech = utterance;
+      synth.speak(utterance);
+      window.setTimeout(() => {
+        if (token === speechTicket && status.textContent === '音声を準備しています…') { stopSpeech(); status.textContent = '音声が始まりませんでした。英語音声を確認するか、出題する人と練習してください。'; status.classList.add('attention'); }
+      }, 3500);
+    } catch { fallback(); }
+  }
+  function reviewStats(save = false) {
+    if (save) {
+      try { localStorage.setItem(storageKey, JSON.stringify([...missedIds])); storageOk = true; }
+      catch { storageOk = false; }
+    }
+    $('review-count').textContent = missedIds.size ? `復習する単語：${missedIds.size}語` : '復習する単語はまだありません。';
+    $('all-review').disabled = !missedIds.size;
+    $('storage-note').textContent = storageOk ? '復習リストはこのブラウザーに保存。' : '復習リストはこのページを開いている間だけ保持。';
+  }
+  function configure() {
+    const grade = $('grade').value;
+    const limit = $('amount').value;
+    const pool = grade === 'all' ? allWords : allWords.filter(item => item.grade === grade);
+    start(pool, grade === 'all' ? 'Grades 2〜4・ミックス' : `Grade ${grade}`, limit === 'all' ? pool.length : Number(limit));
+  }
+  function start(pool, title, limit = pool.length, focus = true) {
+    if (!pool.length) return;
+    stopSpeech();
+    session = {pool: [...pool], title, limit, items: shuffle(pool).slice(0, limit), index: 0, results: [], graded: false};
+    $('session-badge').textContent = title;
+    $('progress').max = session.items.length;
+    drawQuestion(focus);
+  }
+  function drawQuestion(focus = true) {
+    stopSpeech();
+    session.graded = false;
+    $('question-view').hidden = false;
+    $('finished-view').hidden = true;
+    $('position').textContent = `${session.index + 1} / ${session.items.length} 問`;
+    $('progress').value = session.results.length;
+    $('answer').value = '';
+    $('answer').readOnly = false;
+    $('answer').removeAttribute('aria-invalid');
+    $('check').disabled = false;
+    $('feedback').hidden = true;
+    $('feedback').replaceChildren();
+    $('show-answer').hidden = false;
+    $('next').hidden = true;
+    $('listen-label').textContent = '単語を聞く';
+    $('audio-status').textContent = '何度でも聞き直せます。';
+    $('audio-status').classList.remove('attention');
+    $('helper').open = false;
+    $('helper-word').textContent = session.items[session.index].word;
+    if (focus) $('listen').focus();
+  }
+  function gradeAnswer(skip = false) {
+    if (session.graded) return;
+    const typed = $('answer').value.trim();
+    if (!skip && !/^[a-z]+$/.test(normalized(typed))) {
+      $('feedback').className = 'feedback';
+      $('feedback').textContent = '英語の文字でつづりを入力してね。';
+      $('feedback').hidden = false;
+      $('answer').setAttribute('aria-invalid', 'true');
+      $('answer').focus();
+      return;
+    }
+    const item = session.items[session.index];
+    const correct = !skip && normalized(item.word) === normalized(typed);
+    session.graded = true;
+    session.results.push({item, correct});
+    if (correct) missedIds.delete(item.id); else missedIds.add(item.id);
+    reviewStats(true);
+    $('progress').value = session.results.length;
+    $('answer').readOnly = true;
+    $('answer').removeAttribute('aria-invalid');
+    $('check').disabled = true;
+    $('show-answer').hidden = true;
+    $('next').hidden = false;
+    $('next').textContent = session.index + 1 === session.items.length ? '結果を見る' : '次の問題';
+    const result = document.createElement('p');
+    result.textContent = correct ? '正解！' : (skip ? '正しいつづりは：' : 'おしい！ 正しいつづりは：');
+    const spelling = document.createElement('strong');
+    spelling.lang = 'en'; spelling.textContent = item.word;
+    const meaning = document.createElement('p');
+    meaning.className = 'meaning'; meaning.textContent = `日本語の意味：${item.meaning}`;
+    $('feedback').replaceChildren(result, spelling, meaning);
+    if (!correct && typed) {
+      const response = document.createElement('p'); response.className = 'typed'; response.textContent = `あなたの答え：${typed}`;
+      $('feedback').append(response);
+    }
+    $('feedback').className = `feedback ${correct ? 'correct' : 'missed'}`;
+    $('feedback').hidden = false;
+    $('next').focus();
+  }
+  function roundMisses() { return session.results.filter(r => !r.correct).map(r => r.item); }
+  function finished() {
+    stopSpeech();
+    const misses = roundMisses();
+    $('question-view').hidden = true;
+    $('finished-view').hidden = false;
+    $('position').textContent = `${session.items.length} / ${session.items.length} 問 完了`;
+    $('score-total').textContent = session.items.length;
+    $('score-correct').textContent = session.items.length - misses.length;
+    $('score-review').textContent = misses.length;
+    $('result-message').textContent = misses.length ? 'もう一度れんしゅうする単語をまとめたよ。' : 'ぜんぶ正解！ よくできました。';
+    $('round-words').replaceChildren(...misses.map(item => { const li = document.createElement('li'); li.append(wordLabel(item)); return li; }));
+    $('round-words').hidden = misses.length === 0;
+    $('round-review').hidden = misses.length === 0;
+    $('finished-title').focus();
+  }
+  function showPage(bank) {
+    stopSpeech();
+    $('practice-view').hidden = bank;
+    $('bank-view').hidden = !bank;
+    $('practice-tab').setAttribute('aria-pressed', String(!bank));
+    $('bank-tab').setAttribute('aria-pressed', String(bank));
+    if (bank) { renderBank(); $('bank-audio').textContent = ''; $('bank-title').focus(); }
+    else {
+      $('audio-status').textContent = '何度でも聞き直せます。';
+      $('audio-status').classList.remove('attention');
+      ($('question-view').hidden ? $('finished-title') : $('listen')).focus();
+    }
+  }
+  function wordLabel({word, meaning}) {
+    const label = document.createElement('span'); label.className = 'word-label';
+    const spelling = document.createElement('span'); spelling.lang = 'en'; spelling.textContent = word;
+    const gloss = document.createElement('span'); gloss.className = 'word-meaning'; gloss.textContent = meaning;
+    label.append(spelling, gloss);
+    return label;
+  }
+  function renderBank() {
+    const filter = $('bank-grade').value;
+    const search = normalized($('bank-search').value);
+    let count = 0;
+    const sections = [];
+    for (const [grade, words] of Object.entries(WORDS)) {
+      if (filter !== 'all' && filter !== grade) continue;
+      const matches = words.map(word => byId.get(`${grade}:${word}`)).filter(item => normalized(item.word).includes(search) || normalized(item.meaning).includes(search));
+      if (!matches.length) continue;
+      count += matches.length;
+      const section = document.createElement('section'); section.className = 'bank-grade';
+      const heading = document.createElement('h3'); heading.textContent = `Grade ${grade} ・ ${grade}年生`;
+      const grid = document.createElement('div'); grid.className = 'word-grid';
+      for (const item of matches) {
+        const chip = document.createElement('button'); chip.type = 'button'; chip.className = 'word-chip'; chip.append(wordLabel(item));
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('aria-hidden', 'true');
+        const use = document.createElementNS('http://www.w3.org/2000/svg', 'use'); use.setAttribute('href', '#icon-sound'); svg.append(use); chip.append(svg);
+        chip.addEventListener('click', () => say(item.word, $('bank-audio'))); grid.append(chip);
+      }
+      section.append(heading, grid); sections.push(section);
+    }
+    $('word-groups').replaceChildren(...sections);
+    $('bank-count').textContent = count ? `${count}語を表示` : '一致する単語がありません。';
+  }
+  $('listen').addEventListener('click', () => {
+    $('listen-label').textContent = 'もう一度聞く';
+    say(session.items[session.index].word, $('audio-status'));
+  });
+  $('answer-form').addEventListener('submit', event => { event.preventDefault(); gradeAnswer(); });
+  $('show-answer').addEventListener('click', () => gradeAnswer(true));
+  $('next').addEventListener('click', () => { if (!session.graded) return; if (++session.index === session.items.length) finished(); else drawQuestion(); });
+  $('settings-form').addEventListener('submit', event => { event.preventDefault(); configure(); });
+  $('all-review').addEventListener('click', () => start(allWords.filter(item => missedIds.has(item.id)), 'まちがい復習'));
+  $('round-review').addEventListener('click', () => start(roundMisses(), 'このラウンドの復習'));
+  $('again').addEventListener('click', () => start(session.pool, session.title, session.limit));
+  $('practice-tab').addEventListener('click', () => showPage(false));
+  $('bank-tab').addEventListener('click', () => showPage(true));
+  $('bank-grade').addEventListener('change', renderBank);
+  $('bank-search').addEventListener('input', renderBank);
+  reviewStats();
+  start(allWords.filter(item => item.grade === '2'), 'Grade 2', 10, false);
+  </script>
+</body>
+</html>
