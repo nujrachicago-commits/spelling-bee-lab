@@ -162,6 +162,7 @@
   let session = null;
   let speechTicket = 0;
   let retainedSpeech = null;
+  let activeClip = null;
 
   function shuffle(items) {
     const copy = [...items];
@@ -173,6 +174,8 @@
   }
   function stopSpeech() {
     speechTicket++;
+    if (activeClip) activeClip.pause();
+    activeClip = null;
     if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     retainedSpeech = null;
   }
@@ -187,8 +190,40 @@
       status.classList.add('attention');
     };
     status.classList.remove('attention');
-    if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) { fallback(); return; }
     status.textContent = 'もうすぐ音が出るよ…';
+    const slow = $('slow').checked;
+    if (typeof Audio !== 'function') {
+      speakWithDevice(word, status, token, slow, fallback);
+      return;
+    }
+    const clip = new Audio(`audio/${word.toLowerCase()}.mp3?v=1`);
+    activeClip = clip;
+    const rate = slow ? .84 : 1;
+    clip.defaultPlaybackRate = rate;
+    clip.playbackRate = rate;
+    clip.preservesPitch = true;
+    const recover = () => {
+      if (token !== speechTicket || activeClip !== clip) return;
+      clip.pause();
+      activeClip = null;
+      speakWithDevice(word, status, token, slow, fallback);
+    };
+    clip.onplaying = () => {
+      if (token === speechTicket && activeClip === clip) status.textContent = '読み上げ中…';
+    };
+    clip.onended = () => {
+      if (token !== speechTicket || activeClip !== clip) return;
+      activeClip = null;
+      status.textContent = '何回でも聞けるよ。';
+    };
+    clip.onerror = recover;
+    try { clip.play().catch(recover); } catch { recover(); }
+    window.setTimeout(() => {
+      if (status.textContent === 'もうすぐ音が出るよ…') recover();
+    }, 4500);
+  }
+  function speakWithDevice(word, status, token, slow, fallback) {
+    if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) { fallback(); return; }
     try {
       const synth = window.speechSynthesis;
       const voices = synth.getVoices().filter(v => /^en(?:[-_]|$)/i.test(v.lang));
@@ -197,7 +232,7 @@
       const voice = voices.sort((a, b) => rank(b) - rank(a))[0];
       utterance.lang = voice?.lang || 'en-US';
       if (voice) utterance.voice = voice;
-      utterance.rate = $('slow').checked ? .68 : .88;
+      utterance.rate = slow ? .84 : .98;
       utterance.onstart = () => { if (token === speechTicket) status.textContent = '読み上げ中…'; };
       utterance.onend = () => { if (token === speechTicket) status.textContent = '何回でも聞けるよ。'; };
       utterance.onerror = fallback;
