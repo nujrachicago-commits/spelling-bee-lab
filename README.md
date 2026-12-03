@@ -39,11 +39,14 @@ into a separate directory. Put `us_gold.json` and `us_silver.json` from the
 in the same directory, then run
 `python tools/generate_pronunciation.py <model_dir>`.
 
-`audio/carve.mp3` and `audio/barge.mp3` are human recordings, not generated.
-Both were converted to MP3 from the originals under
-[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+The following human recordings were converted to MP3 from their originals:
 
 - `carve`: [En-us-carve.ogg](https://commons.wikimedia.org/wiki/File:En-us-carve.ogg)
-  by [BirdHopper](https://commons.wikimedia.org/wiki/User:BirdHopper).
+  by [BirdHopper](https://commons.wikimedia.org/wiki/User:BirdHopper),
+  [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 - `barge`: [barge (Lingua Libre)](https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Naomi_Persephone_Amethyst_(NaomiAmethyst)-barge.wav)
-  spoken and recorded by Naomi Persephone Amethyst (NaomiAmethyst).
+  spoken and recorded by Naomi Persephone Amethyst (NaomiAmethyst),
+  [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- `foolish`: [En-us-foolish.ogg](https://commons.wikimedia.org/wiki/File:En-us-foolish.ogg)
+  by [Dvortygirl](https://commons.wikimedia.org/wiki/User:Dvortygirl),
+  [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).

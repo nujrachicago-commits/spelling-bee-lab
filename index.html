@@ -210,7 +210,7 @@
       return;
     }
     const name = word.toLowerCase();
-    const version = name === 'carve' || name === 'barge' ? 2 : 1;
+    const version = ['barge', 'carve', 'foolish'].includes(name) ? 2 : 1;
     const clip = new Audio(`audio/${name}.mp3?v=${version}`);
     activeClip = clip;
     const rate = slow ? .84 : 1;

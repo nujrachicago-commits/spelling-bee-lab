@@ -12,7 +12,7 @@ from kokoro_onnx import Kokoro
 
 
 SITE = Path(__file__).resolve().parents[1]
-RECORDED_WORDS = {"barge", "carve"}
+RECORDED_WORDS = {"barge", "carve", "foolish"}
 # Compounds not listed in the Misaki lexicons.
 PRONUNCIATION = {
     "footprints": "f\u02c8\u028atp\u0279\u02cc\u026ants",
