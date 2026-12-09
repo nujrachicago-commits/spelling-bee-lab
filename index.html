@@ -22,6 +22,7 @@
     .wordbank{padding:clamp(20px,3.5vw,34px)}.bank-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}.bank-controls .select-shell{width:min(100%,240px)}.bank-search{width:min(100%,290px);border:1px solid #a2b7c5;border-radius:10px;background:#f9fcfe;color:var(--ink);min-height:44px;padding:8px 10px}.bank-grade h3{margin:18px 0 8px}.word-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(134px,1fr));gap:7px}.word-chip{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--line);background:#f6fafc;border-radius:10px;padding:7px 9px;text-align:left;min-height:43px;font-weight:720;color:var(--ink);gap:4px;overflow-wrap:anywhere}.word-chip:hover{background:#e5f3ed}.word-chip svg{width:15px;height:15px;flex:none;color:var(--teal)}footer{padding:5px 0 24px;color:var(--muted);font-size:.875rem}.footer-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 14px}footer p{margin:0}
     .feedback .meaning{font-size:1rem;font-weight:720;margin-top:4px}.word-grid{grid-template-columns:repeat(auto-fill,minmax(177px,1fr))}.word-label{min-width:0}.word-meaning{display:block;color:var(--muted);font-size:.875rem;font-weight:550;line-height:1.4;margin-top:2px}.missed-list .word-meaning{color:inherit}
     .pass-progress{margin:0 0 10px;font-weight:750}.pass-action{margin-top:16px}.pass-action .tiny{margin-top:8px}.pass-list{margin:8px 0 0;padding-inline-start:18px;font-size:.9rem;overflow-wrap:anywhere}.pass-list li + li{margin-top:5px}
+    .mail-report{margin:10px 0 0}.mail-report input,.mail-report textarea{display:block;width:100%;min-width:0;min-height:44px;padding:8px;border:1px solid #a2b7c5;border-radius:8px;background:#fff;color:var(--ink);font:inherit}.mail-report textarea{resize:vertical;white-space:pre-wrap;overflow-wrap:anywhere}.mail-report textarea:focus-visible{outline:3px solid #087c9d;outline-offset:3px}.mail-report .button{font-size:.88rem}.mail-report .tiny{margin:0}
     @media(min-width:751px) and (max-height:780px){main{padding-top:20px}.hero{min-height:178px;padding-block:21px}.hero h1{font-size:clamp(2.4rem,6vw,4rem)}.game{padding-block:25px}.progress{margin-bottom:17px}}
     @media(max-width:750px){.practice-layout{grid-template-columns:1fr}.side{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{min-height:174px;margin-bottom:15px}.hero-art{width:36%;opacity:.7}.game{min-height:0}.game-meta{font-size:.88rem}}
     @media(max-width:470px){.hero h1{font-size:clamp(2.08rem,10.6vw,3.2rem)}.hero-art{width:31%;right:-3%;opacity:.55}.hero p:last-child{max-width:235px}.side{grid-template-columns:1fr}.nav{min-height:56px;gap:4px}.tab{padding:8px 10px;font-size:.88rem}.brand{font-size:.96rem;gap:6px}.brand-mark{width:29px;height:29px}.brand-mark svg{width:17px;height:17px}main{padding-top:14px}.answer-row .button{padding-inline:10px}.score{font-size:.8rem}.word-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -102,6 +103,19 @@
           <button type="submit" class="button outline full" id="start-practice">はじめる</button>
         </form>
         <details class="helper" id="pass-history" hidden><summary>おわった回のきろく</summary><ul class="pass-list" id="pass-list"></ul></details>
+        <details class="helper" id="mail-panel">
+          <summary>きろくをメール</summary>
+          <form class="settings mail-report" id="mail-form">
+            <div><label class="settinglabel" for="mail-to">おくり先のメール</label><input id="mail-to" type="email" required maxlength="254" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
+            <div><label class="settinglabel" for="mail-preview">れんしゅうのきろく</label><textarea id="mail-preview" rows="4" readonly></textarea></div>
+            <div class="rows">
+              <button type="submit" class="button ink">メールをひらく</button>
+              <button type="button" class="button outline" id="mail-copy">コピー</button>
+            </div>
+            <p class="tiny" id="mail-limit" hidden>メールには短いきろくが入るよ。ぜんぶのきろくはコピーできるよ。</p>
+            <p class="tiny" id="mail-status" role="status" hidden></p>
+          </form>
+        </details>
         </section>
         <section class="card panel review-panel"><h2>まちがえたことば</h2><p id="review-count" aria-live="polite">もう一回れんしゅうすることばは、まだないよ。</p><button type="button" class="button full" id="all-review" disabled>もう一回れんしゅう</button><p class="note" id="storage-note">れんしゅうしたことばは、このブラウザーにのこるよ。</p></section>
       </aside>
@@ -165,6 +179,7 @@
   const storageKey = 'spelling-bee-lab-2027-missed-v1';
   const triedKey = 'spelling-bee-lab-2027-tried-v1';
   const passKey = 'spelling-bee-lab-2027-passes-v1';
+  const mailToKey = 'spelling-bee-lab-mail-to-v1';
   let storageOk = true;
   let missedIds = new Set();
   let triedIds = new Set();
@@ -305,6 +320,64 @@
   function passRecord() {
     return {tried: [...triedIds], mistakes: Object.fromEntries(passMistakes), completedAt, partialCounts};
   }
+  function completionDate(record) {
+    const date = new Date(record.completedAt);
+    return record.completedAt && Number.isFinite(date.getTime()) ? date.toLocaleDateString('ja-JP') : '';
+  }
+  function practiceReport() {
+    const records = [...pastPasses, passRecord()];
+    const parts = records.map((record, i) => {
+      const mistakes = mistakeEntries(record.mistakes).sort((a, b) => b[1] - a[1]);
+      const label = record.partialCounts ? 'きろく後のまちがい' : 'まちがい';
+      const date = completionDate(record);
+      const stamp = date ? `（${date}）` : '';
+      return {
+        summary: `${i + 1}回目：${record.tried.length} / ${allWords.length}語・${label}：${mistakeTotal(mistakes)}回${stamp}`,
+        words: mistakes.map(([id, count]) => `${byId.get(id).word}：${count}回`)
+      };
+    });
+    const header = ['Spelling Bee Lab', `れんしゅうのきろく：${new Date().toLocaleDateString('ja-JP')}`, ''];
+    const review = `もう一回れんしゅうすることば：${missedIds.size}語`;
+    return {
+      full: [...header, ...parts.flatMap(part => [part.summary, ...part.words, '']), review].join('\r\n'),
+      short: [...header, parts[parts.length - 1].summary, `おわった回：${pastPasses.length + Number(passComplete())}回`, review].join('\r\n')
+    };
+  }
+  function reportDraft(email, report) {
+    const recipient = encodeURIComponent(email).replace('%40', '@');
+    const link = body => `mailto:${recipient}?subject=${encodeURIComponent('Spelling Bee Lab - れんしゅうのきろく')}&body=${encodeURIComponent(body)}`;
+    const full = link(report.full);
+    // Long mailto URLs are not handled consistently by email apps.
+    return full.length <= 1800 ? {href: full, shortened: false} : {href: link(report.short), shortened: true};
+  }
+  function updateMailReport() {
+    const report = practiceReport();
+    const draft = reportDraft($('mail-to').value.trim(), report);
+    $('mail-preview').value = report.full;
+    $('mail-limit').hidden = !draft.shortened;
+    return draft;
+  }
+  function openMailReport(event) {
+    event.preventDefault();
+    const email = $('mail-to').value.trim();
+    const draft = updateMailReport();
+    try { localStorage.setItem(mailToKey, email); } catch { /* The draft still works. */ }
+    window.location.href = draft.href;
+  }
+  async function copyMailReport() {
+    updateMailReport();
+    const preview = $('mail-preview');
+    const status = $('mail-status');
+    try {
+      await navigator.clipboard.writeText(preview.value);
+      status.textContent = 'きろくをコピーしたよ。';
+    } catch {
+      preview.focus();
+      preview.select();
+      status.textContent = 'コピーできなかったよ。';
+    }
+    status.hidden = false;
+  }
   function savePass(record, history) {
     localStorage.setItem(passKey, JSON.stringify({...record, history}));
   }
@@ -341,8 +414,8 @@
       const li = document.createElement('li');
       const mistakes = mistakeEntries(record.mistakes);
       const label = record.partialCounts ? 'きろく後のまちがい' : 'まちがい';
-      const date = new Date(record.completedAt);
-      const stamp = record.completedAt && Number.isFinite(date.getTime()) ? `（${date.toLocaleDateString('ja-JP')}）` : '';
+      const date = completionDate(record);
+      const stamp = date ? `（${date}）` : '';
       const title = `${i + 1}回目：${record.tried.length}語 ・ ${label}：${mistakeTotal(mistakes)}回${stamp}`;
       if (!mistakes.length) {
         li.textContent = title;
@@ -393,6 +466,7 @@
     $('all-review').disabled = !missedIds.size;
     $('storage-note').textContent = storageOk ? 'れんしゅうしたことばは、このブラウザーにのこるよ。' : 'れんしゅうしたことばは、このページを見ている間だけのこるよ。';
     updatePassView();
+    if ($('mail-panel').open) updateMailReport();
     updateSettings();
     if (!$('finished-view').hidden) updateAgain();
   }
@@ -599,6 +673,13 @@
   $('bank-tab').addEventListener('click', () => showPage(true));
   $('bank-grade').addEventListener('change', renderBank);
   $('bank-search').addEventListener('input', renderBank);
+  $('mail-panel').addEventListener('toggle', () => {
+    if ($('mail-panel').open) updateMailReport();
+  });
+  $('mail-to').addEventListener('input', updateMailReport);
+  $('mail-form').addEventListener('submit', openMailReport);
+  $('mail-copy').addEventListener('click', copyMailReport);
+  try { $('mail-to').value = localStorage.getItem(mailToKey) || ''; } catch { /* No saved recipient. */ }
   window.addEventListener('storage', event => {
     if (event.storageArea !== localStorage || (event.key && event.key !== storageKey && event.key !== triedKey && event.key !== passKey)) return;
     const previous = passNumber();
