@@ -3,7 +3,7 @@
 A standalone spelling practice site for Grades 2-4, published with GitHub Pages.
 
 `index.html` was originally imported from the Dropbox root on 2026-12-03.
-All styles, scripts, illustrations, and word lists are included in that file.
+Styles, app scripts, illustrations, and word lists are included in that file.
 The site plays American English MP3 clips from `audio/`, with browser speech
 synthesis as a fallback. The practice settings can
 restrict questions to words the visitor has not attempted. An answer or reveal
@@ -19,7 +19,17 @@ incorrect submission. Counts start with this version and are partial for a pass
 that already had progress before the update.
 
 The practice report shows progress and mistake counts from the current browser
-as plain text. It can be copied in full without an account or a recipient.
+as plain text. Where supported, visitors can open their device's share sheet
+with the full report. They can also copy or manually select it, or download a
+UTF-8 text file. The QR button displays a snapshot another device can open with
+its camera, without a messaging app or account. Long reports may show only
+per-round totals in the QR snapshot; TXT always includes the full report.
+The snapshot stays in the URL fragment and does not upload or sync practice
+data. Anyone with the QR or snapshot URL can read it.
+
+`vendor/qrcode.js` is the browser build of
+[QR Code Generator 2.0.4](https://github.com/kazuhikoarase/qrcode-generator),
+licensed under MIT.
 
 This repository is separate from the NUJRA website. It does not use a custom domain.
 

@@ -23,6 +23,7 @@
     .feedback .meaning{font-size:1rem;font-weight:720;margin-top:4px}.word-grid{grid-template-columns:repeat(auto-fill,minmax(177px,1fr))}.word-label{min-width:0}.word-meaning{display:block;color:var(--muted);font-size:.875rem;font-weight:550;line-height:1.4;margin-top:2px}.missed-list .word-meaning{color:inherit}
     .pass-progress{margin:0 0 10px;font-weight:750}.pass-action{margin-top:16px}.pass-action .tiny{margin-top:8px}.pass-list{margin:8px 0 0;padding-inline-start:18px;font-size:.9rem;overflow-wrap:anywhere}.pass-list li + li{margin-top:5px}
     .text-report{margin:10px 0 0}.text-report textarea{display:block;width:100%;min-width:0;padding:8px;border:1px solid #a2b7c5;border-radius:8px;background:#fff;color:var(--ink);font:inherit;resize:vertical;white-space:pre-wrap;overflow-wrap:anywhere}.text-report textarea:focus-visible{outline:3px solid #087c9d;outline-offset:3px}.text-report .button{font-size:.88rem}.text-report .tiny{margin:0}
+    .report-dialog{width:min(calc(100% - 24px),500px);padding:20px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:#fff}.report-dialog::backdrop{background:#14283aa8}.report-dialog h2,.shared-report h1{margin:0 0 8px;font-size:1.35rem}.report-dialog img{display:block;width:100%;height:auto;image-rendering:pixelated;margin:0 auto 10px}.report-dialog form{margin:12px 0 0}.shared-report{max-width:720px;margin-inline:auto;padding:20px;border:1px solid var(--line);border-radius:8px;background:#fff}
     @media(min-width:751px) and (max-height:780px){main{padding-top:20px}.hero{min-height:178px;padding-block:21px}.hero h1{font-size:clamp(2.4rem,6vw,4rem)}.game{padding-block:25px}.progress{margin-bottom:17px}}
     @media(max-width:750px){.practice-layout{grid-template-columns:1fr}.side{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{min-height:174px;margin-bottom:15px}.hero-art{width:36%;opacity:.7}.game{min-height:0}.game-meta{font-size:.88rem}}
     @media(max-width:470px){.hero h1{font-size:clamp(2.08rem,10.6vw,3.2rem)}.hero-art{width:31%;right:-3%;opacity:.55}.hero p:last-child{max-width:235px}.side{grid-template-columns:1fr}.nav{min-height:56px;gap:4px}.tab{padding:8px 10px;font-size:.88rem}.brand{font-size:.96rem;gap:6px}.brand-mark{width:29px;height:29px}.brand-mark svg{width:17px;height:17px}main{padding-top:14px}.answer-row .button{padding-inline:10px}.score{font-size:.8rem}.word-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -106,8 +107,14 @@
         <details class="helper" id="report-panel">
           <summary>きろくを書き出す</summary>
           <div class="settings text-report">
+            <button type="button" class="button primary" id="report-qr">QRコードでわたす</button>
             <div><label class="settinglabel" for="report-preview">れんしゅうのきろく</label><textarea id="report-preview" rows="7" readonly></textarea></div>
+            <button type="button" class="button outline" id="report-share" hidden>きろくをシェア</button>
             <button type="button" class="button ink" id="report-copy">きろくをコピー</button>
+            <div class="rows">
+              <button type="button" class="button outline" id="report-select">ぜんぶえらぶ</button>
+              <button type="button" class="button outline" id="report-download">TXTでほぞん</button>
+            </div>
             <p class="tiny" id="report-status" role="status" hidden></p>
           </div>
         </details>
@@ -120,9 +127,28 @@
       <div class="bank-controls"><div class="select-shell"><select id="bank-grade" aria-label="見る学年"><option value="all">ぜんぶの学年</option><option value="2">Grade 2 ・ 2年生</option><option value="3">Grade 3 ・ 3年生</option><option value="4">Grade 4 ・ 4年生</option></select></div><input class="bank-search" type="search" id="bank-search" aria-label="ことばをさがす" placeholder="ことばをさがす" autocomplete="off" spellcheck="false"></div>
       <p class="tiny" id="bank-count" role="status"></p><p class="audio-status" id="bank-audio" role="status"></p><div id="word-groups"></div>
     </section>
+    <section id="shared-report" class="shared-report" aria-labelledby="shared-report-title" hidden>
+      <h1 id="shared-report-title">れんしゅうのきろく</h1>
+      <div class="text-report settings">
+        <p class="tiny" id="shared-report-status" role="status">よみこみ中…</p>
+        <textarea id="shared-report-text" aria-labelledby="shared-report-title" rows="12" readonly hidden></textarea>
+        <div class="rows">
+          <button type="button" class="button outline" id="shared-report-download" hidden>TXTでほぞん</button>
+          <a href="./" class="button linklike">れんしゅうへ</a>
+        </div>
+      </div>
+    </section>
+    <dialog id="report-qr-dialog" class="report-dialog" aria-labelledby="report-qr-title">
+      <h2 id="report-qr-title">きろくのQRコード</h2>
+      <img id="report-qr-image" alt="きろくのQRコード" width="440" height="440">
+      <p class="tiny" id="report-qr-summary" hidden>ながいきろくなので、回ごとの数だけをわたします。</p>
+      <p class="tiny">このQRコードをよんだ人は、きろくを見られます。</p>
+      <form method="dialog"><button class="button outline" autofocus>とじる</button></form>
+    </dialog>
     <noscript><p>おうちの人へ：このページでれんしゅうするには、ブラウザーでJavaScriptをオンにしてください。</p></noscript>
   </main>
   <footer><div class="wrap footer-row"><p>家でのれんしゅう用。本ばんとは、ルールやことばが出るじゅんばんがちがいます。</p><p lang="en">2026–2027 Study Words · Grades 2–4</p></div></footer>
+  <script src="vendor/qrcode.js"></script>
   <script>
   'use strict';
   // Teacher's three assigned 2026–2027 word sheets, in printed row order.
@@ -318,7 +344,7 @@
     const date = new Date(record.completedAt);
     return record.completedAt && Number.isFinite(date.getTime()) ? date.toLocaleDateString('ja-JP') : '';
   }
-  function practiceReport() {
+  function practiceReport(totalsOnly = false) {
     const records = [...pastPasses, passRecord()];
     const rounds = records.flatMap((record, i) => {
       const mistakes = mistakeEntries(record.mistakes).sort((a, b) => b[1] - a[1]);
@@ -327,11 +353,12 @@
       const stamp = date ? `（${date}）` : '';
       return [
         `${i + 1}回目：${record.tried.length} / ${allWords.length}語・${label}：${mistakeTotal(mistakes)}回${stamp}`,
-        ...mistakes.map(([id, count]) => `${byId.get(id).word}：${count}回`),
+        ...(totalsOnly ? [] : mistakes.map(([id, count]) => `${byId.get(id).word}：${count}回`)),
         ''
       ];
     });
-    const header = ['Spelling Bee Lab', `れんしゅうのきろく：${new Date().toLocaleDateString('ja-JP')}`, ''];
+    const header = ['Spelling Bee Lab', `れんしゅうのきろく：${new Date().toLocaleDateString('ja-JP')}`,
+      ...(totalsOnly ? ['回ごとの数だけ'] : []), ''];
     const review = `もう一回れんしゅうすることば：${missedIds.size}語`;
     return [...header, ...rounds, review].join('\n');
   }
@@ -343,19 +370,131 @@
       $('report-status').hidden = true;
     }
   }
-  async function copyPracticeReport() {
+  function selectPracticeReport() {
     updatePracticeReport();
     const preview = $('report-preview');
+    preview.focus();
+    preview.setSelectionRange(0, preview.value.length);
+  }
+  function reportFeedback(message) {
     const status = $('report-status');
-    try {
-      await navigator.clipboard.writeText(preview.value);
-      status.textContent = 'きろくをコピーしたよ。';
-    } catch {
-      preview.focus();
-      preview.select();
-      status.textContent = 'コピーできなかったよ。';
-    }
+    status.textContent = message;
     status.hidden = false;
+  }
+  async function sharePracticeReport() {
+    try {
+      await navigator.share({title: 'Spelling Bee Lab', text: practiceReport()});
+    } catch (error) {
+      if (error.name !== 'AbortError') reportFeedback('シェアできなかったよ。TXTでほぞんできるよ。');
+    }
+  }
+  async function copyPracticeReport() {
+    updatePracticeReport();
+    let copied = false;
+    try {
+      await navigator.clipboard.writeText($('report-preview').value);
+      copied = true;
+    } catch {
+      selectPracticeReport();
+      try { copied = document.execCommand('copy'); } catch { /* Leave the text selected. */ }
+    }
+    reportFeedback(copied ? 'きろくをコピーしたよ。' : 'えらんだ文を長おしして「コピー」。');
+  }
+  function downloadReport(text) {
+    const file = new Blob([text], {type: 'text/plain;charset=utf-8'});
+    const url = URL.createObjectURL(file);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'spelling-bee-history.txt';
+    document.body.append(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 60000);
+  }
+  const REPORT_LIMIT = 32768;
+  const QR_URL_LIMIT = 1250;
+  const REPORT_HASH = '#report=';
+
+  async function makeReportUrl(text) {
+    let bytes = new TextEncoder().encode(text);
+    if (bytes.length > REPORT_LIMIT) return '';
+    let format = 't';
+    if (typeof CompressionStream === 'function' && typeof DecompressionStream === 'function') {
+      const stream = new Blob([bytes]).stream().pipeThrough(new CompressionStream('gzip'));
+      const compressed = new Uint8Array(await new Response(stream).arrayBuffer());
+      if (compressed.length < bytes.length) {
+        bytes = compressed;
+        format = 'g';
+      }
+    }
+    const token = btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    const url = new URL(location.href);
+    url.search = '';
+    url.hash = REPORT_HASH + format + '.' + token;
+    return url.href.length <= QR_URL_LIMIT ? url.href : '';
+  }
+  async function showReportQr() {
+    const button = $('report-qr');
+    button.disabled = true;
+    try {
+      reportFeedback('');
+      let url = await makeReportUrl(practiceReport());
+      const totalsOnly = !url;
+      if (totalsOnly) url = await makeReportUrl(practiceReport(true));
+      if (!url) {
+        reportFeedback('QRコードには多すぎるよ。TXTでほぞんしてね。');
+        return;
+      }
+      const code = qrcode(0, 'M');
+      code.addData(url, 'Byte');
+      code.make();
+      $('report-qr-image').src = code.createDataURL(4, 16);
+      $('report-qr-summary').hidden = !totalsOnly;
+      $('report-qr-dialog').showModal();
+    } catch {
+      reportFeedback('QRコードを出せなかったよ。TXTでほぞんできるよ。');
+    } finally {
+      button.disabled = false;
+    }
+  }
+  async function readReportToken(token) {
+    if (token.length > QR_URL_LIMIT || !/^[gt]\.[A-Za-z0-9_-]+$/.test(token)) throw new Error('Invalid report');
+    const bytes = Uint8Array.from(atob(token.slice(2).replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+    const decoder = new TextDecoder('utf-8', {fatal: true});
+    if (token[0] === 't') return decoder.decode(bytes);
+    const reader = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip')).getReader();
+    let size = 0;
+    let text = '';
+    // A report link is untrusted; bound decompressed output before displaying it.
+    try {
+      for (;;) {
+        const {value, done} = await reader.read();
+        if (done) return text + decoder.decode();
+        size += value.byteLength;
+        if (size > REPORT_LIMIT) throw new Error('Report too large');
+        text += decoder.decode(value, {stream: true});
+      }
+    } finally {
+      await reader.cancel();
+    }
+  }
+  async function showSharedReport() {
+    document.querySelector('.hero').hidden = true;
+    document.querySelector('.nav-actions').hidden = true;
+    $('practice-view').hidden = true;
+    $('bank-view').hidden = true;
+    $('shared-report').hidden = false;
+    const status = $('shared-report-status');
+    try {
+      const text = await readReportToken(location.hash.slice(REPORT_HASH.length));
+      if (!text.startsWith('Spelling Bee Lab\n')) throw new Error('Invalid report');
+      $('shared-report-text').value = text;
+      $('shared-report-text').hidden = false;
+      $('shared-report-download').hidden = false;
+      status.hidden = true;
+    } catch {
+      status.textContent = 'このきろくをひらけなかったよ。';
+    }
   }
   function savePass(record, history) {
     localStorage.setItem(passKey, JSON.stringify({...record, history}));
@@ -656,13 +795,24 @@
     if ($('report-panel').open) updatePracticeReport();
   });
   $('report-copy').addEventListener('click', copyPracticeReport);
+  const shareAvailable = typeof navigator.share === 'function' &&
+    (typeof navigator.canShare !== 'function' || navigator.canShare({text: 'Spelling Bee Lab'}));
+  $('report-share').hidden = !shareAvailable;
+  $('report-share').addEventListener('click', sharePracticeReport);
+  $('report-select').addEventListener('click', () => {
+    selectPracticeReport();
+    reportFeedback('えらんだ文を長おしして「コピー」。');
+  });
+  $('report-download').addEventListener('click', () => downloadReport(practiceReport()));
+  $('report-qr').addEventListener('click', showReportQr);
+  $('shared-report-download').addEventListener('click', () => downloadReport($('shared-report-text').value));
   window.addEventListener('storage', event => {
     if (event.storageArea !== localStorage || (event.key && event.key !== storageKey && event.key !== triedKey && event.key !== passKey)) return;
     const previous = passNumber();
     loadProgress();
     if (previous !== passNumber()) configure(false); else updateProgress();
   });
-  configure(false);
+  if (location.hash.startsWith(REPORT_HASH)) showSharedReport(); else configure(false);
   </script>
 </body>
 </html>
