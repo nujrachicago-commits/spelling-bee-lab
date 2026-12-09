@@ -18,11 +18,8 @@ but keep the review list. Revealing an answer counts as an attempt, not an
 incorrect submission. Counts start with this version and are partial for a pass
 that already had progress before the update.
 
-The practice report opens a draft in the device's mail app. It includes progress
-and mistake counts from the current browser. The recipient can be saved locally
-on that browser; no address is built into the page, and the site does not send
-mail. For long histories, the draft contains a summary and the full report can
-be copied separately.
+The practice report shows progress and mistake counts from the current browser
+as plain text. It can be copied in full without an account or a recipient.
 
 This repository is separate from the NUJRA website. It does not use a custom domain.
 
